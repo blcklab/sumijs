@@ -1,0 +1,6 @@
+{
+  "description": "Draw real browser Canvas pixels, read them with getImageData(), and convert the decoded RGBA buffer through SumiJS.",
+  "viewport": {
+    "height": 760
+  }
+}

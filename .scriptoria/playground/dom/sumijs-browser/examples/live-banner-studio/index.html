@@ -1,0 +1,30 @@
+<div class="app panel">
+  <form id="studio-form" class="toolbar">
+    <div class="field field--grow">
+      <label for="text">Banner text</label>
+      <input id="text" value="SUMIJS" maxlength="24" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="font">Font</label>
+      <select id="font">
+        <option value="block">Block</option>
+        <option value="slant" selected>Slant</option>
+        <option value="shadow">Shadow</option>
+        <option value="mini">Mini</option>
+        <option value="three-d">Three D</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="layout">Layout</label>
+      <select id="layout">
+        <option value="full">Full</option>
+        <option value="fitted" selected>Fitted</option>
+        <option value="smushed">Smushed</option>
+      </select>
+    </div>
+    <label class="check"><input id="frame" type="checkbox" checked> Rounded frame</label>
+  </form>
+  <div class="preview">
+    <div id="output" aria-live="polite"></div>
+  </div>
+</div>

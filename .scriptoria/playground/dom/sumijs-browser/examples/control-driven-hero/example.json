@@ -1,0 +1,6 @@
+{
+  "description": "Use Scriptoria controls as DOM runner inputs and render the result into a complete hero section.",
+  "viewport": {
+    "height": 650
+  }
+}

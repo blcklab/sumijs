@@ -1,0 +1,43 @@
+[
+  {
+    "id": "text",
+    "label": "Text",
+    "type": "text",
+    "default": "CREATE",
+    "required": true
+  },
+  {
+    "id": "font",
+    "label": "Font",
+    "type": "select",
+    "default": "slant",
+    "options": [
+      {
+        "label": "Block",
+        "value": "block"
+      },
+      {
+        "label": "Slant",
+        "value": "slant"
+      },
+      {
+        "label": "Shadow",
+        "value": "shadow"
+      },
+      {
+        "label": "Mini",
+        "value": "mini"
+      },
+      {
+        "label": "Three D",
+        "value": "three-d"
+      }
+    ]
+  },
+  {
+    "id": "framed",
+    "label": "Double frame",
+    "type": "checkbox",
+    "default": true
+  }
+]

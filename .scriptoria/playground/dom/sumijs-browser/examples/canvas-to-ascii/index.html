@@ -1,0 +1,13 @@
+<div class="app panel">
+  <div class="toolbar">
+    <button type="button" data-pattern="waves" aria-pressed="true">Waves</button>
+    <button type="button" data-pattern="rings" aria-pressed="false">Rings</button>
+    <button type="button" data-pattern="checker" aria-pressed="false">Checker</button>
+    <label class="field field--grow"><span class="eyebrow">ASCII width</span><input id="ascii-width" type="range" min="24" max="72" value="48"></label>
+    <span id="status" class="status"></span>
+  </div>
+  <div class="canvas-grid">
+    <figure><figcaption>Canvas source</figcaption><canvas id="source" width="192" height="96"></canvas></figure>
+    <figure><figcaption>SumiJS result</figcaption><div id="output" class="ascii-pane"></div></figure>
+  </div>
+</div>

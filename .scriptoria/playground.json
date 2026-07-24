@@ -1,18 +1,18 @@
 {
-  "$schema": "https://scriptoria.dev/schemas/v0.15/playground.schema.json",
+  "$schema": "https://scriptoria.dev/schemas/v0.16/playground.schema.json",
   "title": "SumiJS Playground",
-  "description": "Interactive visual previews and structured examples for SumiJS text, image, styling, formatting, and custom-font APIs.",
-  "defaultPlugin": "sumijs",
+  "description": "Core Worker examples plus interactive browser-DOM examples for SumiJS text, image, styling, accessibility, and live rendering APIs.",
+  "defaultPlugin": "sumijs-browser",
   "plugins": [
     {
       "id": "sumijs",
-      "label": "SumiJS",
-      "description": "Render text and decoded images into reusable ASCII grids with secure HTML previews and structured data.",
+      "label": "SumiJS Core API",
+      "description": "Worker-isolated examples for pure rendering, formatting, image conversion, serialization, and error handling.",
       "adapter": "module",
       "asset": {
         "provider": "jsdelivr-npm",
         "package": "@blcklab/sumijs",
-        "version": "0.1.14",
+        "version": "latest",
         "path": "dist/index.js"
       },
       "examplesRoot": ".scriptoria/playground/sumijs/examples",
@@ -131,6 +131,76 @@
           "label": "Error Handling",
           "group": "Advanced",
           "order": 190
+        }
+      ]
+    },
+    {
+      "id": "sumijs-browser",
+      "label": "SumiJS Browser",
+      "description": "Interactive HTML, CSS, and JavaScript examples that render SumiJS output into a real sandboxed browser DOM.",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/sumijs",
+        "version": "latest",
+        "path": "dist/index.js"
+      },
+      "examplesRoot": ".scriptoria/playground/dom/sumijs-browser/examples",
+      "defaultExample": "live-banner-studio",
+      "examples": [
+        {
+          "id": "live-banner-studio",
+          "label": "Live Banner Studio",
+          "group": "Browser Integration",
+          "order": 10
+        },
+        {
+          "id": "control-driven-hero",
+          "label": "Control-Driven Hero",
+          "group": "Browser Integration",
+          "order": 20
+        },
+        {
+          "id": "responsive-headline",
+          "label": "Responsive Headline",
+          "group": "Responsive DOM",
+          "order": 30
+        },
+        {
+          "id": "font-gallery",
+          "label": "Interactive Font Gallery",
+          "group": "Real-World UI",
+          "order": 40
+        },
+        {
+          "id": "canvas-to-ascii",
+          "label": "Canvas to ASCII",
+          "group": "Image & Canvas",
+          "order": 50
+        },
+        {
+          "id": "color-pixel-art",
+          "label": "Colored Pixel Art",
+          "group": "Image & Canvas",
+          "order": 60
+        },
+        {
+          "id": "accessible-figure",
+          "label": "Accessible ASCII Figure",
+          "group": "Accessibility",
+          "order": 70
+        },
+        {
+          "id": "html-export",
+          "label": "HTML Export Inspector",
+          "group": "Output Integration",
+          "order": 80
+        },
+        {
+          "id": "live-clock-widget",
+          "label": "Live Clock Widget",
+          "group": "Lifecycle & Cleanup",
+          "order": 90
         }
       ]
     }

@@ -1,0 +1,6 @@
+{
+  "description": "Demonstrate aria-label and accessible fallback text around a real SumiJS HTML result.",
+  "viewport": {
+    "height": 700
+  }
+}
