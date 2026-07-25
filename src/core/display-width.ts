@@ -1,6 +1,5 @@
 import type { AsciiCell } from '../types.js'
 
-const CONTROL = /[\u0000-\u001f\u007f-\u009f]/u
 const MARK = /\p{Mark}/u
 const EXTENDED_PICTOGRAPHIC = /\p{Extended_Pictographic}/u
 const EMOJI_PRESENTATION = /\p{Emoji_Presentation}/u
@@ -16,9 +15,13 @@ export function segmentGraphemes(value: string): string[] {
   return Array.from(value)
 }
 
+function isControlCodePoint(codePoint: number): boolean {
+  return codePoint <= 0x1f || (codePoint >= 0x7f && codePoint <= 0x9f)
+}
+
 function isZeroWidthCodePoint(codePoint: number, character: string): boolean {
   return (
-    CONTROL.test(character) ||
+    isControlCodePoint(codePoint) ||
     MARK.test(character) ||
     codePoint === 0x200b ||
     codePoint === 0x200c ||
