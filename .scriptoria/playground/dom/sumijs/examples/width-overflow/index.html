@@ -1,0 +1,19 @@
+<main class="app">
+  <header class="header">
+    <div>
+      <p class="eyebrow">SumiJS DOM Playground</p>
+      <h1>Width, Overflow & Alignment</h1>
+      <p class="lead">Use a constrained canvas to understand how SumiJS lays out long banners.</p>
+    </div>
+  </header>
+  <section class="grid">
+    <aside class="panel controls">
+      <div class="field"><span>Text</span><input id="text" value="BUILD SMALL SHIP" maxlength="32"></div><div class="field"><span>Width: <strong id="width-value">52</strong></span><input id="width" type="range" min="34" max="90" value="52"></div><div class="field"><span>Overflow</span><select id="overflow"><option>preserve</option><option selected>wrap</option><option>clip</option></select></div><div class="field"><span>Alignment</span><select id="align"><option>left</option><option selected>center</option><option>right</option></select></div>
+    </aside>
+    <section class="panel preview-panel">
+      <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
+      <div class="preview"><div id="art"></div><div class="notice" id="meta"></div></div>
+    </section>
+  </section>
+
+</main>

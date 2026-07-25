@@ -1,6 +1,0 @@
-{
-  "description": "Run a live interval-based browser widget and clean it up through the DOM adapter lifecycle contract.",
-  "viewport": {
-    "height": 620
-  }
-}

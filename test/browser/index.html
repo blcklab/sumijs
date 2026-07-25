@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SumiJS browser smoke test</title>
+  </head>
+  <body data-status="running">
+    <h1>SumiJS browser smoke test</h1>
+    <pre id="text-output"></pre>
+    <pre id="image-output"></pre>
+    <output id="status">running</output>
+
+    <script type="module">
+      const status = document.querySelector('#status')
+
+      try {
+        const [{ renderText }, { renderImage }, { createBrowserImageDecoder }] = await Promise.all([
+          import('/dist/text.js'),
+          import('/dist/image.js'),
+          import('/dist/image/browser.js'),
+        ])
+
+        const text = renderText('SUMI JS').toPlainText()
+        const image = await renderImage('/test/fixtures/black-white.png', {
+          decoder: createBrowserImageDecoder(),
+          width: 2,
+          height: 1,
+          preserveAspectRatio: false,
+          sampling: 'nearest',
+          characters: ' .#',
+        })
+        const imageText = image.toPlainText({ preserveTrailingWhitespace: true })
+
+        if (!text.includes('\n')) throw new Error('Text renderer did not create a banner.')
+        if (imageText !== '# ') {
+          throw new Error(`Unexpected image output: ${JSON.stringify(imageText)}`)
+        }
+
+        document.querySelector('#text-output').textContent = text
+        document.querySelector('#image-output').textContent = imageText
+        document.body.dataset.status = 'pass'
+        status.value = 'pass'
+        status.textContent = 'pass'
+      } catch (error) {
+        document.body.dataset.status = 'fail'
+        status.value = 'fail'
+        status.textContent = error instanceof Error ? error.stack ?? error.message : String(error)
+      }
+    </script>
+  </body>
+</html>

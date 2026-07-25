@@ -1,0 +1,6 @@
+{
+  "description": "Pair decorative ASCII with ARIA labels and screen-reader text.",
+  "viewport": {
+    "height": 760
+  }
+}

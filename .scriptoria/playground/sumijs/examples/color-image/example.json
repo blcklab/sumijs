@@ -1,9 +1,0 @@
-{
-  "description": "Preserve sampled RGB colors and render the result as real colored ASCII.",
-  "mode": "editor",
-  "editable": true,
-  "output": {
-    "mode": "html",
-    "field": "html"
-  }
-}

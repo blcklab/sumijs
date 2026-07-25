@@ -1,0 +1,6 @@
+{
+  "description": "Apply solid foreground/background colors and cell emphasis flags.",
+  "viewport": {
+    "height": 760
+  }
+}

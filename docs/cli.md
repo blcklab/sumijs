@@ -46,6 +46,7 @@ npm install sharp
 Image options:
 
 ```text
+--quality <fast|balanced|detailed>
 --charset <minimal|standard|detailed|blocks|binary>
 --characters <ramp>
 --width <columns>

@@ -1,4 +1,5 @@
 import { constrainAndAlign } from '../core/alignment.js'
+import { graphemeDisplayWidth, segmentGraphemes } from '../core/display-width.js'
 import { colorToHex, parseColor } from '../core/colors.js'
 import { SumiError, assertFinitePositive } from '../core/errors.js'
 import { applyFrame } from '../core/frame.js'
@@ -16,6 +17,7 @@ import type {
   ImageInput,
   RenderImageOptions,
   RenderResult,
+  ImageQualityPreset,
   RGBColor,
 } from '../types.js'
 
@@ -26,6 +28,37 @@ const DEFAULT_LIMITS = Object.freeze({
   maxOutputCells: 1_000_000,
 })
 
+interface ImageQualityDefaults {
+  readonly sampling: 'average' | 'nearest'
+  readonly charset: 'minimal' | 'standard' | 'detailed'
+  readonly dither: boolean
+  readonly contrast: number
+}
+
+const QUALITY_PRESETS: Readonly<Record<ImageQualityPreset, ImageQualityDefaults>> = Object.freeze({
+  fast: Object.freeze({ sampling: 'nearest', charset: 'minimal', dither: false, contrast: 1 }),
+  balanced: Object.freeze({ sampling: 'average', charset: 'standard', dither: false, contrast: 1 }),
+  detailed: Object.freeze({ sampling: 'average', charset: 'detailed', dither: true, contrast: 1.05 }),
+})
+
+function qualityDefaults(value: ImageQualityPreset | undefined): ImageQualityDefaults {
+  const name = value ?? 'balanced'
+  const preset = QUALITY_PRESETS[name]
+  if (preset === undefined) {
+    throw new SumiError('INVALID_OPTIONS', 'quality must be fast, balanced, or detailed.')
+  }
+  return preset
+}
+
+function positiveDimension(value: number, name: string): number {
+  assertFinitePositive(value, name)
+  const rounded = Math.round(value)
+  if (rounded < 1) {
+    throw new SumiError('INVALID_DIMENSIONS', `${name} must round to at least one cell.`)
+  }
+  return rounded
+}
+
 function dimensions(
   image: DecodedImage,
   options: RenderImageOptions,
@@ -33,11 +66,9 @@ function dimensions(
   const preserve = options.preserveAspectRatio ?? true
   const ratio = options.cellRatio ?? 0.5
   assertFinitePositive(ratio, 'cellRatio')
-  let width = options.width
-  let height = options.height
+  let width = options.width === undefined ? undefined : positiveDimension(options.width, 'width')
+  let height = options.height === undefined ? undefined : positiveDimension(options.height, 'height')
   if (width === undefined && height === undefined) width = Math.min(80, image.width)
-  if (width !== undefined) assertFinitePositive(width, 'width')
-  if (height !== undefined) assertFinitePositive(height, 'height')
   if (preserve) {
     if (height === undefined && width !== undefined) {
       height = Math.max(1, Math.round((image.height / image.width) * width * ratio))
@@ -45,7 +76,7 @@ function dimensions(
       width = Math.max(1, Math.round(((image.width / image.height) * height) / ratio))
     }
   }
-  return { width: Math.round(width ?? image.width), height: Math.round(height ?? image.height) }
+  return { width: width ?? image.width, height: height ?? image.height }
 }
 
 function validateLimits(
@@ -55,6 +86,11 @@ function validateLimits(
   options: RenderImageOptions,
 ): void {
   const limits = { ...DEFAULT_LIMITS, ...options.limits }
+  for (const [name, value] of Object.entries(limits)) {
+    if (!Number.isInteger(value) || value <= 0) {
+      throw new SumiError('INVALID_OPTIONS', `${name} must be a positive integer.`)
+    }
+  }
   if (image.width * image.height > limits.maxSourcePixels) {
     throw new SumiError(
       'OUTPUT_TOO_LARGE',
@@ -86,8 +122,8 @@ function composite(pixel: RGBColor & { alpha: number }, background: RGBColor): R
   }
 }
 
-function adjusted(value: number, options: RenderImageOptions): number {
-  const contrast = options.contrast ?? 1
+function adjusted(value: number, options: RenderImageOptions, defaultContrast: number): number {
+  const contrast = options.contrast ?? defaultContrast
   const brightness = options.brightness ?? 0
   const gamma = options.gamma ?? 1
   if (!Number.isFinite(contrast) || contrast < 0)
@@ -131,11 +167,12 @@ export async function renderImage(
   input: ImageInput,
   options: RenderImageOptions = {},
 ): Promise<RenderResult> {
+  const preset = qualityDefaults(options.quality)
   const image = await decode(input, options)
   validateDecodedImage(image)
   const { width, height } = dimensions(image, options)
   validateLimits(image, width, height, options)
-  const ramp = resolveCharacterRamp(options.charset, options.characters)
+  const ramp = resolveCharacterRamp(options.charset ?? preset.charset, options.characters)
   const background =
     options.background === undefined
       ? { red: 0, green: 0, blue: 0 }
@@ -144,13 +181,23 @@ export async function renderImage(
   if (!Number.isFinite(alphaThreshold) || alphaThreshold < 0 || alphaThreshold > 255) {
     throw new SumiError('INVALID_OPTIONS', 'alphaThreshold must be from 0 to 255.')
   }
+  if (
+    options.transparentCharacter !== undefined &&
+    (segmentGraphemes(options.transparentCharacter).length !== 1 ||
+      graphemeDisplayWidth(options.transparentCharacter) !== 1)
+  ) {
+    throw new SumiError(
+      'INVALID_OPTIONS',
+      'transparentCharacter must contain exactly one one-column grapheme.',
+    )
+  }
   const sampled: Array<Array<ReturnType<typeof samplePixel>>> = []
   const brightnessMatrix: number[][] = []
   for (let y = 0; y < height; y += 1) {
     const pixelRow: Array<ReturnType<typeof samplePixel>> = []
     const brightnessRow: number[] = []
     for (let x = 0; x < width; x += 1) {
-      const pixel = samplePixel(image, x, y, width, height, options.sampling ?? 'average')
+      const pixel = samplePixel(image, x, y, width, height, options.sampling ?? preset.sampling)
       pixelRow.push(pixel)
       const composed = composite(pixel, background)
       const luminance = (options.luminance ?? relativeLuminance)(
@@ -159,13 +206,21 @@ export async function renderImage(
         composed.blue,
         pixel.alpha,
       )
-      brightnessRow.push(adjusted(luminance, options))
+      if (!Number.isFinite(luminance) || luminance < 0 || luminance > 1) {
+        throw new SumiError(
+          'INVALID_OPTIONS',
+          'The luminance function must return a finite value from 0 to 1.',
+        )
+      }
+      brightnessRow.push(adjusted(luminance, options, preset.contrast))
     }
     sampled.push(pixelRow)
     brightnessMatrix.push(brightnessRow)
   }
   const mapped =
-    options.dither === true ? ditherBrightness(brightnessMatrix, ramp.length) : brightnessMatrix
+    (options.dither ?? preset.dither)
+      ? ditherBrightness(brightnessMatrix, ramp.length)
+      : brightnessMatrix
   const rows = mapped.map((row, y) =>
     row.map((brightness, x): AsciiCell => {
       const pixel = sampled[y]?.[x]

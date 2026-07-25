@@ -19,6 +19,6 @@ function shadowRows(rows: readonly string[]): readonly string[] {
   return result
 }
 
-export const shadow = buildFont({ name: 'shadow', transform: shadowRows })
+export const shadow = buildFont({ name: 'shadow', layout: 'full', transform: shadowRows })
 
 export default shadow

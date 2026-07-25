@@ -1,0 +1,6 @@
+{
+  "description": "Draw real Canvas pixels, read ImageData, and render decoded RGBA data.",
+  "viewport": {
+    "height": 840
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "description": "Compare all five built-in fonts in one visual gallery.",
-  "mode": "controls",
-  "output": {
-    "mode": "html",
-    "field": "html"
-  }
-}

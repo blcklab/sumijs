@@ -41,3 +41,14 @@ Move repeated image conversion away from high-frequency UI updates. Cache by sou
 ## Measurement
 
 Performance depends on font, text length, image dimensions, decoder, runtime, and hardware. Measure the exact production path. The repository benchmark is informational and does not define a cross-machine guarantee.
+
+
+## Image preset profiling
+
+Use the repository profiler before changing image defaults:
+
+```bash
+npm run profile:image
+```
+
+It compares `fast`, `balanced`, and `detailed` against deterministic gradient, line-art, and noise inputs. Results are informational and machine-dependent; they are not a published performance guarantee. `balanced` remains the default unless image quality and cost are reviewed together.

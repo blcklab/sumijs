@@ -12,7 +12,7 @@ const font = parseFont(fontSource, 'brand')
 const result = renderText('BRAND', { font })
 ```
 
-The parser reads the standard ASCII glyph range from code point 32 through 126. It validates the FIGlet header, height, comment count, glyph rows, and end markers.
+The parser reads the standard ASCII range, optional legacy German glyphs, and code-tagged Unicode glyphs. It validates header metadata, print direction, layout bits, code-tag counts, glyph rows, and a consistent end marker.
 
 ## Load in a browser
 
@@ -57,3 +57,7 @@ fonts.set('brand', await loadFontFromURL('/fonts/brand.flf'))
 ## Error handling
 
 Invalid font data throws `SumiError` with code `MALFORMED_FONT`. Network failures are also reported as `MALFORMED_FONT` with the HTTP status in the message. See [Errors](errors.md).
+
+## Compatibility scope
+
+SumiJS supports the FIGlet metadata needed for horizontal full, fitted, and smushed rendering, including controlled smush-rule bits and right-to-left print direction. The parser accepts decimal, hexadecimal, and legacy octal code tags. Vertical layout rules are preserved neither in the public font model nor the renderer because SumiJS currently renders horizontal banners only.

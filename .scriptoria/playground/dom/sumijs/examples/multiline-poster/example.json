@@ -1,0 +1,6 @@
+{
+  "description": "Render multiple lines as a framed poster with adjustable line spacing and alignment.",
+  "viewport": {
+    "height": 760
+  }
+}

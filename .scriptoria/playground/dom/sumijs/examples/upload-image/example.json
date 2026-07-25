@@ -1,0 +1,6 @@
+{
+  "description": "Load a local image inside the sandbox, decode it through Canvas, and convert it to ASCII.",
+  "viewport": {
+    "height": 900
+  }
+}

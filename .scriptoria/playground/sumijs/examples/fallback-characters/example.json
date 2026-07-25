@@ -1,8 +1,0 @@
-{
-  "description": "See how unsupported graphemes are replaced without splitting surrogate pairs.",
-  "mode": "controls",
-  "output": {
-    "mode": "html",
-    "field": "html"
-  }
-}

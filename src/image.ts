@@ -7,6 +7,7 @@ export type {
   DecodedImage,
   ImageDecoder,
   ImageInput,
+  ImageQualityPreset,
   ImageSafetyLimits,
   LuminanceFunction,
   RenderImageOptions,

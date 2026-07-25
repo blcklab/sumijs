@@ -1,206 +1,184 @@
 {
   "$schema": "https://scriptoria.dev/schemas/v0.16/playground.schema.json",
-  "title": "SumiJS Playground",
-  "description": "Core Worker examples plus interactive browser-DOM examples for SumiJS text, image, styling, accessibility, and live rendering APIs.",
-  "defaultPlugin": "sumijs-browser",
+  "title": "SumiJS Interactive Playground",
+  "description": "Complete browser-DOM examples for text, typography, styling, output formats, Canvas images, local uploads, custom fonts, accessibility, and lifecycle cleanup.",
+  "defaultPlugin": "sumijs",
   "plugins": [
     {
       "id": "sumijs",
-      "label": "SumiJS Core API",
-      "description": "Worker-isolated examples for pure rendering, formatting, image conversion, serialization, and error handling.",
-      "adapter": "module",
-      "asset": {
-        "provider": "jsdelivr-npm",
-        "package": "@blcklab/sumijs",
-        "version": "latest",
-        "path": "dist/index.js"
-      },
-      "examplesRoot": ".scriptoria/playground/sumijs/examples",
-      "defaultExample": "basic-banner",
-      "examples": [
-        {
-          "id": "basic-banner",
-          "label": "Basic Banner",
-          "group": "Getting Started",
-          "order": 10
-        },
-        {
-          "id": "font-gallery",
-          "label": "Font Gallery",
-          "group": "Getting Started",
-          "order": 20
-        },
-        {
-          "id": "multiline-banner",
-          "label": "Multiline Banner",
-          "group": "Getting Started",
-          "order": 30
-        },
-        {
-          "id": "layout-modes",
-          "label": "Layout Modes",
-          "group": "Text Layout",
-          "order": 40
-        },
-        {
-          "id": "width-alignment",
-          "label": "Width & Alignment",
-          "group": "Text Layout",
-          "order": 50
-        },
-        {
-          "id": "spacing",
-          "label": "Letter & Line Spacing",
-          "group": "Text Layout",
-          "order": 60
-        },
-        {
-          "id": "fallback-characters",
-          "label": "Fallback Characters",
-          "group": "Text Layout",
-          "order": 70
-        },
-        {
-          "id": "style-lab",
-          "label": "Style Lab",
-          "group": "Styling & Frames",
-          "order": 80
-        },
-        {
-          "id": "gradients",
-          "label": "Gradient Styling",
-          "group": "Styling & Frames",
-          "order": 90
-        },
-        {
-          "id": "frames",
-          "label": "Frame Builder",
-          "group": "Styling & Frames",
-          "order": 100
-        },
-        {
-          "id": "custom-border",
-          "label": "Custom Border",
-          "group": "Styling & Frames",
-          "order": 110
-        },
-        {
-          "id": "output-formats",
-          "label": "Output Formats",
-          "group": "Output & Serialization",
-          "order": 120
-        },
-        {
-          "id": "serializable-grid",
-          "label": "Serializable Grid",
-          "group": "Output & Serialization",
-          "order": 130
-        },
-        {
-          "id": "grayscale-image",
-          "label": "Grayscale Image",
-          "group": "Image Rendering",
-          "order": 140
-        },
-        {
-          "id": "character-sets",
-          "label": "Character Sets",
-          "group": "Image Rendering",
-          "order": 150
-        },
-        {
-          "id": "dithering",
-          "label": "Threshold & Dithering",
-          "group": "Image Rendering",
-          "order": 160
-        },
-        {
-          "id": "color-image",
-          "label": "Color Image Preview",
-          "group": "Image Rendering",
-          "order": 170
-        },
-        {
-          "id": "custom-font",
-          "label": "Custom FIGlet Font",
-          "group": "Advanced",
-          "order": 180
-        },
-        {
-          "id": "error-handling",
-          "label": "Error Handling",
-          "group": "Advanced",
-          "order": 190
-        }
-      ]
-    },
-    {
-      "id": "sumijs-browser",
-      "label": "SumiJS Browser",
-      "description": "Interactive HTML, CSS, and JavaScript examples that render SumiJS output into a real sandboxed browser DOM.",
+      "label": "SumiJS",
+      "description": "Interactive HTML, CSS, and JavaScript examples running the published SumiJS browser build inside Scriptoria’s sandboxed DOM adapter.",
       "adapter": "dom",
       "asset": {
         "provider": "jsdelivr-npm",
         "package": "@blcklab/sumijs",
-        "version": "latest",
+        "version": "0.1.16",
         "path": "dist/index.js"
       },
-      "examplesRoot": ".scriptoria/playground/dom/sumijs-browser/examples",
+      "examplesRoot": ".scriptoria/playground/dom/sumijs/examples",
       "defaultExample": "live-banner-studio",
       "examples": [
         {
           "id": "live-banner-studio",
           "label": "Live Banner Studio",
-          "group": "Browser Integration",
+          "group": "Getting Started",
           "order": 10
         },
         {
-          "id": "control-driven-hero",
-          "label": "Control-Driven Hero",
-          "group": "Browser Integration",
+          "id": "scriptoria-controls",
+          "label": "Scriptoria Controls",
+          "group": "Getting Started",
           "order": 20
-        },
-        {
-          "id": "responsive-headline",
-          "label": "Responsive Headline",
-          "group": "Responsive DOM",
-          "order": 30
         },
         {
           "id": "font-gallery",
           "label": "Interactive Font Gallery",
-          "group": "Real-World UI",
+          "group": "Getting Started",
+          "order": 30
+        },
+        {
+          "id": "multiline-poster",
+          "label": "Multiline Poster",
+          "group": "Getting Started",
           "order": 40
+        },
+        {
+          "id": "layout-modes",
+          "label": "Layout Mode Comparator",
+          "group": "Layout & Typography",
+          "order": 50
+        },
+        {
+          "id": "width-overflow",
+          "label": "Width, Overflow & Alignment",
+          "group": "Layout & Typography",
+          "order": 60
+        },
+        {
+          "id": "spacing-lab",
+          "label": "Letter & Line Spacing",
+          "group": "Layout & Typography",
+          "order": 70
+        },
+        {
+          "id": "unicode-width",
+          "label": "Unicode Display Width",
+          "group": "Layout & Typography",
+          "order": 80
+        },
+        {
+          "id": "style-studio",
+          "label": "Style Studio",
+          "group": "Styling & Frames",
+          "order": 90
+        },
+        {
+          "id": "gradient-builder",
+          "label": "Gradient Builder",
+          "group": "Styling & Frames",
+          "order": 100
+        },
+        {
+          "id": "frame-designer",
+          "label": "Frame Designer",
+          "group": "Styling & Frames",
+          "order": 110
+        },
+        {
+          "id": "custom-border",
+          "label": "Custom Border Builder",
+          "group": "Styling & Frames",
+          "order": 120
+        },
+        {
+          "id": "responsive-hero",
+          "label": "Responsive Hero Component",
+          "group": "Browser Integration",
+          "order": 130
+        },
+        {
+          "id": "html-options",
+          "label": "HTML Formatter Options",
+          "group": "Output Integration",
+          "order": 140
+        },
+        {
+          "id": "svg-preview",
+          "label": "SVG Preview Studio",
+          "group": "Output Integration",
+          "order": 150
+        },
+        {
+          "id": "output-inspector",
+          "label": "Output Format Inspector",
+          "group": "Output Integration",
+          "order": 160
+        },
+        {
+          "id": "serializable-grid",
+          "label": "Serializable Grid Explorer",
+          "group": "Output Integration",
+          "order": 170
+        },
+        {
+          "id": "accessible-figure",
+          "label": "Accessible ASCII Figure",
+          "group": "Output Integration",
+          "order": 180
         },
         {
           "id": "canvas-to-ascii",
           "label": "Canvas to ASCII",
           "group": "Image & Canvas",
-          "order": 50
+          "order": 190
+        },
+        {
+          "id": "upload-image",
+          "label": "Local Image Upload",
+          "group": "Image & Canvas",
+          "order": 200
+        },
+        {
+          "id": "character-sets",
+          "label": "Character Set Gallery",
+          "group": "Image & Canvas",
+          "order": 210
+        },
+        {
+          "id": "dithering-lab",
+          "label": "Threshold & Dithering Lab",
+          "group": "Image & Canvas",
+          "order": 220
         },
         {
           "id": "color-pixel-art",
           "label": "Colored Pixel Art",
           "group": "Image & Canvas",
-          "order": 60
+          "order": 230
         },
         {
-          "id": "accessible-figure",
-          "label": "Accessible ASCII Figure",
-          "group": "Accessibility",
-          "order": 70
+          "id": "image-adjustments",
+          "label": "Image Adjustment Studio",
+          "group": "Image & Canvas",
+          "order": 240
         },
         {
-          "id": "html-export",
-          "label": "HTML Export Inspector",
-          "group": "Output Integration",
-          "order": 80
+          "id": "custom-font-lab",
+          "label": "Custom FIGlet Font Lab",
+          "group": "Advanced",
+          "order": 250
         },
         {
-          "id": "live-clock-widget",
-          "label": "Live Clock Widget",
-          "group": "Lifecycle & Cleanup",
-          "order": 90
+          "id": "error-handling",
+          "label": "Error Handling Lab",
+          "group": "Advanced",
+          "order": 260
+        },
+        {
+          "id": "live-clock",
+          "label": "Live Clock & Cleanup",
+          "group": "Advanced",
+          "order": 270
         }
       ]
     }

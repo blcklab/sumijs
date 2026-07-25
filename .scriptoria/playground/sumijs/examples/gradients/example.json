@@ -1,9 +1,0 @@
-{
-  "description": "Preview validated foreground gradients with horizontal, vertical, or diagonal direction.",
-  "mode": "hybrid",
-  "editable": true,
-  "output": {
-    "mode": "html",
-    "field": "html"
-  }
-}

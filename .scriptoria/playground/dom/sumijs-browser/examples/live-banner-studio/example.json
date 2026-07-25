@@ -1,6 +1,0 @@
-{
-  "description": "Edit text, font, layout, and framing inside the preview and render SumiJS output into a real DOM element.",
-  "viewport": {
-    "height": 650
-  }
-}

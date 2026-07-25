@@ -1,6 +1,0 @@
-{
-  "description": "Switch between the browser-rendered SumiJS HTML and the exact escaped export source from the same result.",
-  "viewport": {
-    "height": 650
-  }
-}

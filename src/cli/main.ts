@@ -24,6 +24,36 @@ const packageJson = JSON.parse(
 
 const VERSION = packageJson.version
 
+const IMAGE_ONLY_FLAGS = [
+  'quality',
+  'charset',
+  'characters',
+  'height',
+  'sampling',
+  'invert',
+  'grayscale',
+  'contrast',
+  'brightness',
+  'gamma',
+  'dither',
+  'cell-ratio',
+] as const
+
+function validateModeFlags(args: ReturnType<typeof parseArgs>, image: string | undefined): void {
+  if (image === undefined) {
+    const imageFlag = IMAGE_ONLY_FLAGS.find((name) => args.flags[name] !== undefined)
+    if (imageFlag !== undefined) {
+      throw new SumiError('INVALID_OPTIONS', `--${imageFlag} requires --image.`)
+    }
+    if (args.flags.color === true) {
+      throw new SumiError(
+        'INVALID_OPTIONS',
+        '--color requires a color value for text rendering; bare --color is image-only.',
+      )
+    }
+  }
+}
+
 function enumValue<T extends string>(
   value: string | undefined,
   allowed: readonly T[],
@@ -40,8 +70,15 @@ function styleOptions(args: ReturnType<typeof parseArgs>): StyleOptions | undefi
     ?.split(',')
     .map((item) => item.trim())
     .filter(Boolean)
+  const gradientDirection = stringFlag(args, 'gradient-direction')
   const color = args.flags.color
   const backgroundColor = stringFlag(args, 'background')
+  if (gradient !== undefined && gradient.length < 2) {
+    throw new SumiError('INVALID_OPTIONS', '--gradient requires at least two comma-separated colors.')
+  }
+  if (gradientDirection !== undefined && gradient === undefined) {
+    throw new SumiError('INVALID_OPTIONS', '--gradient-direction requires --gradient.')
+  }
   if (gradient === undefined && typeof color !== 'string' && backgroundColor === undefined)
     return undefined
   return {
@@ -50,11 +87,11 @@ function styleOptions(args: ReturnType<typeof parseArgs>): StyleOptions | undefi
     ...(gradient !== undefined && gradient.length >= 2
       ? { gradient: gradient as [string, string, ...string[]] }
       : {}),
-    ...(stringFlag(args, 'gradient-direction') === undefined
+    ...(gradientDirection === undefined
       ? {}
       : {
           gradientDirection: enumValue(
-            stringFlag(args, 'gradient-direction'),
+            gradientDirection,
             ['horizontal', 'vertical', 'diagonal'],
             'gradient-direction',
           )!,
@@ -67,6 +104,10 @@ function frameOptions(args: ReturnType<typeof parseArgs>): FrameOptions | false 
   const padding = numberFlag(args, 'padding')
   const margin = numberFlag(args, 'margin')
   const title = stringFlag(args, 'frame-title')
+  const titleAlign = stringFlag(args, 'frame-title-align')
+  if (titleAlign !== undefined && title === undefined) {
+    throw new SumiError('INVALID_OPTIONS', '--frame-title-align requires --frame-title.')
+  }
   if (border === undefined && padding === undefined && margin === undefined && title === undefined)
     return false
   return {
@@ -76,11 +117,11 @@ function frameOptions(args: ReturnType<typeof parseArgs>): FrameOptions | false 
     ...(padding === undefined ? {} : { padding }),
     ...(margin === undefined ? {} : { margin }),
     ...(title === undefined ? {} : { title }),
-    ...(stringFlag(args, 'frame-title-align') === undefined
+    ...(titleAlign === undefined
       ? {}
       : {
           titleAlign: enumValue(
-            stringFlag(args, 'frame-title-align'),
+            titleAlign,
             ['left', 'center', 'right'] as const,
             'frame-title-align',
           )!,
@@ -118,6 +159,7 @@ function serialize(
 
 async function render(args: ReturnType<typeof parseArgs>): Promise<RenderResult> {
   const image = stringFlag(args, 'image')
+  validateModeFlags(args, image)
   const style = styleOptions(args)
   const frame = frameOptions(args)
   if (image !== undefined) {
@@ -129,6 +171,11 @@ async function render(args: ReturnType<typeof parseArgs>): Promise<RenderResult>
       'charset',
     )
     const characters = stringFlag(args, 'characters')
+    const quality = enumValue(
+      stringFlag(args, 'quality'),
+      ['fast', 'balanced', 'detailed'] as const,
+      'quality',
+    )
     const sampling = enumValue(
       stringFlag(args, 'sampling'),
       ['average', 'nearest'] as const,
@@ -145,6 +192,7 @@ async function render(args: ReturnType<typeof parseArgs>): Promise<RenderResult>
       ...(height === undefined ? {} : { height }),
       ...(charset === undefined ? {} : { charset }),
       ...(characters === undefined ? {} : { characters }),
+      ...(quality === undefined ? {} : { quality }),
       ...(sampling === undefined ? {} : { sampling }),
       invert: booleanFlag(args, 'invert'),
       grayscale: booleanFlag(args, 'grayscale'),

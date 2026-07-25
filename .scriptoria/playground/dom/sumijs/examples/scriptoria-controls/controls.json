@@ -1,0 +1,68 @@
+{
+  "controls": [
+    {
+      "id": "text",
+      "label": "Banner text",
+      "type": "text",
+      "default": "CONTROL"
+    },
+    {
+      "id": "font",
+      "label": "Font",
+      "type": "select",
+      "default": "block",
+      "options": [
+        {
+          "label": "Block",
+          "value": "block"
+        },
+        {
+          "label": "Slant",
+          "value": "slant"
+        },
+        {
+          "label": "Shadow",
+          "value": "shadow"
+        },
+        {
+          "label": "Mini",
+          "value": "mini"
+        },
+        {
+          "label": "Three D",
+          "value": "three-d"
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "label": "Rounded frame",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "type": "select",
+      "default": "#22c55e",
+      "options": [
+        {
+          "label": "Emerald",
+          "value": "#22c55e"
+        },
+        {
+          "label": "Indigo",
+          "value": "#818cf8"
+        },
+        {
+          "label": "Rose",
+          "value": "#fb7185"
+        },
+        {
+          "label": "Amber",
+          "value": "#f59e0b"
+        }
+      ]
+    }
+  ]
+}

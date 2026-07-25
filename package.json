@@ -1,6 +1,6 @@
 {
   "name": "@blcklab/sumijs",
-  "version": "0.1.14",
+  "version": "0.1.16",
   "description": "A lightweight, ASCII art toolkit for text, images, terminals, HTML, and SVG.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -209,6 +209,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "check:fonts": "vitest run test/text test/fonts test/formatters",
+    "check:quick": "tsc --noEmit && vitest run",
+    "check:reliability": "node scripts/check-reliability.mjs",
+    "check:browser": "node scripts/check-browser-smoke.mjs",
+    "fixtures:fonts:update": "npm run build && node scripts/generate-font-fixtures.mjs",
+    "check:font-fixtures": "node scripts/check-font-fixtures.mjs",
     "build": "node scripts/build.mjs",
     "docs:check": "node scripts/check-docs.mjs",
     "check:exports": "node scripts/check-exports.mjs",
@@ -220,8 +226,14 @@
     "check": "npm run check:source && npm run check:dist",
     "prepublishOnly": "npm run check",
     "check:source": "prettier --check . && eslint . && tsc --noEmit && node scripts/check-docs.mjs",
-    "check:dist": "node scripts/build.mjs && vitest run && node scripts/check-package.mjs && node scripts/check-exports.mjs && node scripts/check-side-effects.mjs && node scripts/check-bundle-size.mjs",
-    "check:consumers": "node scripts/verify-package.mjs"
+    "check:dist": "node scripts/build.mjs && node scripts/check-font-fixtures.mjs && node scripts/generate-font-gallery.mjs --check && node scripts/check-reliability.mjs && vitest run && node scripts/check-package.mjs && node scripts/check-exports.mjs && node scripts/check-side-effects.mjs && node scripts/check-bundle-size.mjs",
+    "check:consumers": "node scripts/verify-package.mjs --runtime-only",
+    "docs:fonts:update": "npm run build && node scripts/generate-font-gallery.mjs",
+    "check:font-gallery": "node scripts/generate-font-gallery.mjs --check",
+    "check:browsers": "node scripts/check-browser-webdriver.mjs",
+    "profile:image": "npm run build && node scripts/profile-image-presets.mjs",
+    "check:release-state": "node scripts/check-release-state.mjs",
+    "check:tree-shaking:static": "node scripts/check-side-effects.mjs --static-only"
   },
   "peerDependencies": {
     "sharp": ">=0.33"
@@ -239,15 +251,9 @@
     "eslint": "^9.31.0",
     "prettier": "^3.6.2",
     "publint": "^0.3.12",
-    "tsup": "^8.5.0",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0",
     "vitest": "^3.2.4"
-  },
-  "overrides": {
-    "tsup": {
-      "esbuild": "^0.28.1"
-    }
   }
 }

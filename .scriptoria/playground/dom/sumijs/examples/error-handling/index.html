@@ -1,0 +1,19 @@
+<main class="app">
+  <header class="header">
+    <div>
+      <p class="eyebrow">SumiJS DOM Playground</p>
+      <h1>Error Handling Lab</h1>
+      <p class="lead">Choose a scenario to inspect code, message, details, and recovery behavior.</p>
+    </div>
+  </header>
+  <section class="grid">
+    <aside class="panel controls">
+      <div class="field"><span>Scenario</span><select id="scenario"><option value="unknown-font">Unknown font</option><option value="bad-width">Invalid width</option><option value="unsafe-color">Unsafe color</option><option value="bad-image">Invalid decoded image</option><option value="too-large">Output limit</option><option value="success">Successful render</option></select></div><button id="run-error" type="button">Run scenario</button>
+    </aside>
+    <section class="panel preview-panel">
+      <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
+      <div class="preview"><div id="art"></div><div class="error hidden" id="error"></div><div class="success hidden" id="success"></div><div class="source" id="details"></div></div>
+    </section>
+  </section>
+
+</main>

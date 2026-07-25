@@ -1,3 +1,4 @@
+import { displayWidth, segmentGraphemes, truncateToDisplayWidth } from './display-width.js'
 import { cell, createGrid } from './grid.js'
 import { SumiError, assertNonNegativeInteger } from './errors.js'
 import type {
@@ -8,6 +9,17 @@ import type {
   FrameOptions,
   TextAlign,
 } from '../types.js'
+
+const BORDER_KEYS = [
+  'topLeft',
+  'top',
+  'topRight',
+  'right',
+  'bottomRight',
+  'bottom',
+  'bottomLeft',
+  'left',
+] as const
 
 const BORDERS: Readonly<Record<string, CustomBorderCharacters>> = {
   single: {
@@ -68,9 +80,16 @@ function spacing(value: number | BoxSpacing | undefined): Required<BoxSpacing> {
 }
 
 function borderOf(style: FrameOptions['style']): CustomBorderCharacters {
-  if (style === undefined || typeof style === 'string') return BORDERS[style ?? 'single']!
-  for (const [key, value] of Object.entries(style)) {
-    if (Array.from(value).length !== 1) {
+  if (style === undefined || typeof style === 'string') {
+    const border = BORDERS[style ?? 'single']
+    if (border === undefined) {
+      throw new SumiError('INVALID_OPTIONS', `Unknown frame style: ${String(style)}`)
+    }
+    return border
+  }
+  for (const key of BORDER_KEYS) {
+    const value = style[key]
+    if (typeof value !== 'string' || segmentGraphemes(value).length !== 1 || displayWidth(value) !== 1) {
       throw new SumiError(
         'INVALID_OPTIONS',
         `Custom border ${key} must contain exactly one character.`,
@@ -86,25 +105,28 @@ function titleLine(
   title: string | undefined,
   align: TextAlign,
 ): AsciiCell[] {
-  if (title === undefined || title.length === 0) {
-    return [
-      cell(border.topLeft),
-      ...Array.from({ length: width }, () => cell(border.top)),
-      cell(border.topRight),
-    ]
-  }
-  const label = ` ${title.slice(0, Math.max(0, width - 2))} `
-  const remaining = Math.max(0, width - label.length)
+  const plain = (): AsciiCell[] => [
+    cell(border.topLeft),
+    ...Array.from({ length: width }, () => cell(border.top)),
+    cell(border.topRight),
+  ]
+  if (title === undefined || displayWidth(title) === 0 || width < 3) return plain()
+
+  const visibleTitle = truncateToDisplayWidth(title.replaceAll('\t', '    '), width - 2)
+  if (displayWidth(visibleTitle) === 0) return plain()
+  const label = ` ${visibleTitle} `
+  const remaining = Math.max(0, width - displayWidth(label))
   const left = align === 'right' ? remaining : align === 'center' ? Math.floor(remaining / 2) : 0
   const right = remaining - left
   return [
     cell(border.topLeft),
     ...Array.from({ length: left }, () => cell(border.top)),
-    ...Array.from(label, (character) => cell(character)),
+    ...segmentGraphemes(label).map((character) => cell(character)),
     ...Array.from({ length: right }, () => cell(border.top)),
     cell(border.topRight),
   ]
 }
+
 
 export function applyFrame(grid: AsciiGrid, options: FrameOptions | false | undefined): AsciiGrid {
   if (options === false || options === undefined) return grid

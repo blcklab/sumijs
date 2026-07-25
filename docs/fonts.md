@@ -5,9 +5,9 @@ SumiJS ships five built-in fonts as independent modules.
 | Font name | Export   | Entry point                     | Typical use                |
 | --------- | -------- | ------------------------------- | -------------------------- |
 | `block`   | `block`  | `@blcklab/sumijs/fonts/block`   | General headings and logos |
-| `slant`   | `slant`  | `@blcklab/sumijs/fonts/slant`   | Dynamic headings           |
+| `slant`   | `slant`  | `@blcklab/sumijs/fonts/slant`   | Readable italic headings   |
 | `shadow`  | `shadow` | `@blcklab/sumijs/fonts/shadow`  | Dimensional titles         |
-| `mini`    | `mini`   | `@blcklab/sumijs/fonts/mini`    | Compact labels             |
+| `mini`    | `mini`   | `@blcklab/sumijs/fonts/mini`    | Three-row compact labels   |
 | `three-d` | `threeD` | `@blcklab/sumijs/fonts/three-d` | Decorative banners         |
 
 ## Import one font
@@ -62,4 +62,29 @@ interface SumiFont {
 }
 ```
 
-Every glyph must contain the same number of rows as the font height. Use [Custom FIGlet fonts](custom-fonts.md) when loading external `.flf` files.
+Every glyph must contain the same number of rows as the font height. `horizontalSmushRules` and `printDirection` preserve compatible FIGlet layout metadata when available. Use [Custom FIGlet fonts](custom-fonts.md) when loading external `.flf` files.
+
+See the generated [built-in font gallery](font-gallery.md) for reviewed output from every font and layout.
+
+## Readable defaults
+
+Built-in fonts prefer `full` layout by default, which keeps a visible column between letters. Explicit input spaces are preserved in `full`, `fitted`, and `smushed` layouts, so separate words remain visually separate. Use `layout: 'fitted'` or `layout: 'smushed'` only when a narrower banner is more important than maximum readability.
+
+## Maintaining built-in fonts
+
+The repository stores reviewed visual fixtures for every built-in font in all three layout modes. Each fixture contains a word-spacing sample, the alphabet, numbers, and punctuation.
+
+Use the focused checks during development:
+
+```bash
+npm run check:fonts
+```
+
+After an intentional output change, regenerate and inspect the fixtures before committing them:
+
+```bash
+npm run fixtures:fonts:update
+npm run check:fonts
+```
+
+A changed fixture is an API-visible rendering change. Do not regenerate fixtures to hide an accidental regression.

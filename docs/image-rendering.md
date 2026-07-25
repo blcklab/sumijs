@@ -51,6 +51,26 @@ const result = await renderImage('./logo.png', {
 
 The Node adapter dynamically imports the optional `sharp` dependency only when decoding begins.
 
+## Quality presets
+
+Quality presets are small option bundles; they do not add a second sampler or a runtime dependency. Explicit options always override the preset.
+
+```ts
+await renderImage(input, {
+  quality: 'fast', // nearest sampling + minimal ramp
+})
+
+await renderImage(input, {
+  quality: 'balanced', // current default behavior
+})
+
+await renderImage(input, {
+  quality: 'detailed', // detailed ramp + light dithering
+})
+```
+
+Use `balanced` for the existing default output, `fast` for previews, and `detailed` when character detail matters more than generation speed.
+
 ## Dimensions and aspect ratio
 
 When neither dimension is specified, output width defaults to the smaller of 80 columns or the source width. With `preserveAspectRatio: true`, SumiJS calculates the missing dimension.
@@ -81,7 +101,7 @@ await renderImage(input, {
 })
 ```
 
-Use a custom ramp with `characters`. Characters should be ordered from visually light to visually dense.
+Use a custom ramp with `characters`. Characters should be ordered from visually light to visually dense. Every ramp grapheme must occupy one terminal column so the requested output dimensions remain exact.
 
 ```ts
 await renderImage(input, {

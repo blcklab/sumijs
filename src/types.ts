@@ -6,6 +6,7 @@ export type OutputFormat = 'plain' | 'ansi' | 'html' | 'svg' | 'json'
 export type ANSIColorLevel = 0 | 1 | 2 | 3
 export type CharacterSetName = 'minimal' | 'standard' | 'detailed' | 'blocks' | 'binary'
 export type SamplingMode = 'average' | 'nearest'
+export type ImageQualityPreset = 'fast' | 'balanced' | 'detailed'
 export type GradientDirection = 'horizontal' | 'vertical' | 'diagonal'
 
 export interface RGBColor {
@@ -75,6 +76,8 @@ export interface SumiFont {
   readonly baseline?: number
   readonly hardblank?: string
   readonly horizontalLayout?: TextLayout
+  readonly horizontalSmushRules?: number
+  readonly printDirection?: 0 | 1
   readonly glyphs: Readonly<Record<string, readonly string[]>>
 }
 
@@ -170,6 +173,7 @@ export interface ImageSafetyLimits {
 }
 
 export interface RenderImageOptions {
+  readonly quality?: ImageQualityPreset
   readonly decoder?: ImageDecoder
   readonly width?: number
   readonly height?: number

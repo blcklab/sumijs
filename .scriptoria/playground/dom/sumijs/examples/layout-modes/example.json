@@ -1,0 +1,6 @@
+{
+  "description": "Compare full, fitted, and smushed layout side by side using the real renderer.",
+  "viewport": {
+    "height": 840
+  }
+}

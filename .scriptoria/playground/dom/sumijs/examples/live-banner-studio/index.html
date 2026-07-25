@@ -1,0 +1,24 @@
+<main class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow">SumiJS DOM Playground</p>
+          <h1>Live Banner Studio</h1>
+          <p class="lead">Build a polished ASCII banner and watch SumiJS update the browser DOM instantly.</p>
+        </div>
+      </header>
+      <section class="grid">
+        <aside class="panel controls">
+          <div class="field"><span>Text</span><input id="text" value="SUMI" maxlength="28"></div>
+<div class="field"><span>Font</span><select id="font"></select></div>
+<div class="field"><span>Layout</span><select id="layout"><option value="full">Full</option><option value="fitted" selected>Fitted</option><option value="smushed">Smushed</option></select></div>
+<div class="field"><span>Frame</span><select id="frame"><option value="none">None</option><option value="single">Single</option><option value="rounded" selected>Rounded</option><option value="double">Double</option><option value="heavy">Heavy</option></select></div>
+<div class="field"><span>Gradient direction</span><select id="direction"><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option><option value="diagonal" selected>Diagonal</option></select></div>
+<label class="check"><input id="bold" type="checkbox" checked> Bold cells</label>
+        </aside>
+        <section class="panel preview-panel">
+          <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
+          <div class="preview" id="preview"><div id="art"></div><div class="stat-grid"><div class="stat"><span>Columns</span><strong id="width">0</strong></div><div class="stat"><span>Rows</span><strong id="height">0</strong></div><div class="stat"><span>Font</span><strong id="font-name">—</strong></div></div></div>
+        </section>
+      </section>
+
+    </main>

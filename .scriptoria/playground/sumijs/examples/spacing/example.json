@@ -1,8 +1,0 @@
-{
-  "description": "Control spacing between glyphs and between multiline banner rows.",
-  "mode": "controls",
-  "output": {
-    "mode": "html",
-    "field": "html"
-  }
-}

@@ -10,7 +10,9 @@ The public npm package is `@blcklab/sumijs`; the CLI executable remains `sumijs`
 - Keep `package-lock.json` committed.
 - Confirm the changelog describes user-visible changes.
 - Run `npm ci` from a clean checkout.
-- Run `npm run check`.
+- Run `npm run check` once.
+- Run `npm run check:browsers` on a runner with ChromeDriver and Geckodriver.
+- Run `npm run check:release-state` before tagging.
 - Inspect `npm pack --dry-run`.
 
 ## Publish through GitHub Actions
@@ -20,14 +22,14 @@ The public npm package is `@blcklab/sumijs`; the CLI executable remains `sumijs`
 3. Merge the release commit into the default branch.
 4. Create and push a tag that exactly matches `v<package version>`.
 
-Example:
+Example for version `0.1.16`:
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.16
+git push origin v0.1.16
 ```
 
-The publish workflow verifies the tag, runs the complete release gate, and publishes with npm provenance.
+The workflow verifies the tag, runs the complete release gate, then publishes with npm provenance. The publish command skips lifecycle scripts because the complete gate has already run explicitly.
 
 ## Required repository configuration
 

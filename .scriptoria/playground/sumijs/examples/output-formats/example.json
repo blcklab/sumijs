@@ -1,9 +1,0 @@
-{
-  "description": "Reuse one immutable result as plain text, ANSI, secure HTML Preview, SVG source, and JSON.",
-  "mode": "hybrid",
-  "editable": true,
-  "output": {
-    "mode": "html",
-    "field": "html"
-  }
-}

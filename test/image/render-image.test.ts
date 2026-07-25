@@ -45,6 +45,43 @@ describe('renderImage', () => {
     expect(result.toPlainText()).toBe('_')
   })
 
+  it('rejects dimensions that round to zero and invalid luminance results', async () => {
+    await expect(renderImage(blackWhite, { width: 0.1 })).rejects.toThrow()
+    await expect(
+      renderImage(blackWhite, { width: 1, height: 1, luminance: () => Number.NaN }),
+    ).rejects.toThrow()
+  })
+
+  it('rejects invalid transparent characters and safety limits', async () => {
+    await expect(
+      renderImage(blackWhite, { width: 1, height: 1, transparentCharacter: '__' }),
+    ).rejects.toThrow()
+    await expect(
+      renderImage(blackWhite, { width: 1, height: 1, limits: { maxOutputCells: 0 } }),
+    ).rejects.toThrow()
+  })
+
+
+  it('offers lightweight quality presets while preserving balanced defaults', async () => {
+    const balanced = await renderImage(blackWhite, { width: 2, height: 1 })
+    const explicit = await renderImage(blackWhite, {
+      width: 2,
+      height: 1,
+      sampling: 'average',
+      charset: 'standard',
+      dither: false,
+    })
+    const fast = await renderImage(blackWhite, { width: 2, height: 1, quality: 'fast' })
+    const detailed = await renderImage(blackWhite, { width: 2, height: 1, quality: 'detailed' })
+    expect(balanced.toJSON()).toEqual(explicit.toJSON())
+    expect(fast.width).toBe(2)
+    expect(detailed.width).toBe(2)
+  })
+
+  it('rejects wide image-ramp graphemes that would break requested dimensions', async () => {
+    await expect(renderImage(blackWhite, { width: 2, height: 1, characters: ' 🌙' })).rejects.toThrow()
+  })
+
   it('rejects unsafe output dimensions before allocation', async () => {
     let thrown = false
     try {

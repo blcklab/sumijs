@@ -35,6 +35,7 @@ const KNOWN_FLAGS = new Set([
   'characters',
   'height',
   'sampling',
+  'quality',
   'color',
   'background',
   'contrast',

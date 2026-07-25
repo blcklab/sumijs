@@ -40,6 +40,7 @@ Important options:
 
 | Option                 | Type                        | Default                    |
 | ---------------------- | --------------------------- | -------------------------- |
+| `quality`              | `fast`, `balanced`, `detailed` | `balanced`              |
 | `decoder`              | `ImageDecoder`              | required for encoded input |
 | `width`                | positive number             | up to 80/source width      |
 | `height`               | positive number             | derived                    |
@@ -115,7 +116,7 @@ formatSVG(grid, options?)
 formatJSON(grid)
 ```
 
-Use these when an application already owns an `AsciiGrid`.
+Use these when an application already owns an `AsciiGrid`. `AsciiGrid.width` is measured in terminal display columns, so it can differ from `row.length` when a row contains wide Unicode graphemes.
 
 ## `StyleOptions`
 

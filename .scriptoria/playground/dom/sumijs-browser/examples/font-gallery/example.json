@@ -1,6 +1,0 @@
-{
-  "description": "Render all built-in fonts into live DOM cards and update the entire gallery as the user types.",
-  "viewport": {
-    "height": 760
-  }
-}

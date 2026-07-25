@@ -1,3 +1,4 @@
+import { rowDisplayWidth, segmentGraphemes } from './display-width.js'
 import type { AsciiCell, AsciiGrid, RenderMetadata } from '../types.js'
 
 export function cell(character: string, style: Omit<AsciiCell, 'character'> = {}): AsciiCell {
@@ -12,10 +13,11 @@ export function createGrid(
   rows: readonly (readonly AsciiCell[])[],
   metadata: RenderMetadata,
 ): AsciiGrid {
-  const width = rows.reduce((maximum, row) => Math.max(maximum, row.length), 0)
+  const width = rows.reduce((maximum, row) => Math.max(maximum, rowDisplayWidth(row)), 0)
   const normalized = rows.map((row) => {
     const cells = [...row]
-    while (cells.length < width) cells.push(blankCell())
+    const missing = width - rowDisplayWidth(cells)
+    for (let index = 0; index < missing; index += 1) cells.push(blankCell())
     return Object.freeze(cells)
   })
   return Object.freeze({
@@ -28,7 +30,11 @@ export function createGrid(
 
 export function gridFromStrings(lines: readonly string[], metadata: RenderMetadata): AsciiGrid {
   return createGrid(
-    lines.map((line) => Array.from(line, (character) => cell(character))),
+    lines.map((line) =>
+      segmentGraphemes(line).flatMap((character) =>
+        character === '\t' ? Array.from({ length: 4 }, blankCell) : [cell(character)],
+      ),
+    ),
     metadata,
   )
 }

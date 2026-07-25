@@ -1,4 +1,5 @@
 import { parseColor } from '../core/colors.js'
+import { SumiError } from '../core/errors.js'
 import { formatPlain } from './plain.js'
 import type {
   ANSIColorLevel,
@@ -82,6 +83,9 @@ function styleCodes(style: CellStyle, level: ANSIColorLevel): string {
 
 export function formatANSI(grid: AsciiGrid, options: ANSIFormatOptions = {}): string {
   const level = options.colorLevel ?? 3
+  if (!Number.isInteger(level) || level < 0 || level > 3) {
+    throw new SumiError('INVALID_OPTIONS', 'colorLevel must be 0, 1, 2, or 3.')
+  }
   if (level === 0) return formatPlain(grid, options)
 
   const lineEnding = options.lineEnding ?? '\n'

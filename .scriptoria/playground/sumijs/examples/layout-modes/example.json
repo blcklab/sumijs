@@ -1,8 +1,0 @@
-{
-  "description": "Compare full, fitted, and collision-aware smushed glyph composition visually.",
-  "mode": "controls",
-  "output": {
-    "mode": "html",
-    "field": "html"
-  }
-}

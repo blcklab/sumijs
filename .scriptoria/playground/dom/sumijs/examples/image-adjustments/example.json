@@ -1,0 +1,6 @@
+{
+  "description": "Explore brightness, contrast, gamma, inversion, grayscale, and alpha handling.",
+  "viewport": {
+    "height": 760
+  }
+}

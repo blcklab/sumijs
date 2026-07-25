@@ -25,6 +25,12 @@ describe('formatters', () => {
     expect(JSON.stringify(result.toJSON())).toBe(before)
   })
 
+  it('validates ANSI color levels and carries dim styling into SVG', () => {
+    const result = renderText('A', { style: { dim: true } })
+    expect(() => result.toANSI({ colorLevel: 4 as 3 })).toThrow()
+    expect(result.toSVG()).toContain('opacity="0.7"')
+  })
+
   it('returns stable serializable JSON', () => {
     const value = renderText('A').toJSON()
     expect(value.version).toBe(1)

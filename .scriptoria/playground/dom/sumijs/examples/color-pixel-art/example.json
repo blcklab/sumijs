@@ -1,0 +1,6 @@
+{
+  "description": "Preserve per-cell RGB colors from a generated pixel-art image.",
+  "viewport": {
+    "height": 760
+  }
+}

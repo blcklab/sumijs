@@ -1,0 +1,6 @@
+{
+  "description": "Demonstrate terminal-column measurement for CJK, emoji, and combining sequences.",
+  "viewport": {
+    "height": 760
+  }
+}

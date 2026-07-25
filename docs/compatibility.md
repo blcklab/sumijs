@@ -28,3 +28,7 @@ Public support is limited to entry points declared in `package.json`. Files insi
 ## Locking versions
 
 Applications that require deterministic output should use a lockfile and update SumiJS deliberately. Font glyph data, layout corrections, and formatter fixes can alter serialized output even when API signatures remain compatible.
+
+## Terminal display width
+
+Grid width, clipping, alignment, frames, gradients, and SVG positioning use terminal display columns rather than JavaScript string length. Combining sequences occupy one column, while common CJK and emoji graphemes occupy two. When clipping would cut a wide grapheme in half, SumiJS emits blank columns instead of a corrupted character. `AsciiGrid.width` is therefore a visual-column count and does not always equal `row.length`.

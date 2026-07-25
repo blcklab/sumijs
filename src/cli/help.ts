@@ -18,6 +18,7 @@ Text options:
 
 Image options:
   --image <file-or-url>
+  --quality <name>           fast, balanced, detailed
   --charset <name>           minimal, standard, detailed, blocks, binary
   --characters <ramp>
   --width <columns>

@@ -46,7 +46,7 @@ renderText('AV', { layout: 'smushed' })
 - `fitted` overlaps surrounding blank columns without allowing ink collisions.
 - `smushed` applies collision-aware FIGlet-inspired rules for denser headings.
 
-A font may define its preferred horizontal layout. An explicit `layout` option overrides it.
+Built-in fonts use `full` as their readable default. Explicit spaces between words are preserved in every layout, so `HELLO WORLD` never collapses into `HELLOWORLD`. A font may define its preferred horizontal layout, and an explicit `layout` option overrides it.
 
 ## Letter and line spacing
 

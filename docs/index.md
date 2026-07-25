@@ -30,6 +30,7 @@ SumiJS converts text and images into reusable ASCII-art grids for websites, term
 ## Reference
 
 - [Fonts](fonts.md)
+- [Built-in font gallery](font-gallery.md)
 - [Custom FIGlet fonts](custom-fonts.md)
 - [Styling](styling.md)
 - [Frames and layout](frames-and-layout.md)

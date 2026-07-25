@@ -1,0 +1,6 @@
+{
+  "description": "Build a multi-stop foreground gradient and change its direction.",
+  "viewport": {
+    "height": 760
+  }
+}

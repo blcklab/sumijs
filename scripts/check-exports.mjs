@@ -50,7 +50,7 @@ async function walk(directory) {
 }
 
 const generated = await walk('dist')
-const chunkPattern = /-[A-Za-z0-9_]{6,}\.(?:d\.(?:ts|cts)|js|cjs)$/u
+const chunkPattern = /(?:^|[\\/])chunk-[A-Za-z0-9_]{6,}\.(?:d\.(?:ts|cts)|js|cjs)$/u
 assert.equal(
   generated.some((file) => chunkPattern.test(file)),
   false,

@@ -1,0 +1,6 @@
+{
+  "description": "Tune horizontal and vertical spacing with a live multiline preview.",
+  "viewport": {
+    "height": 760
+  }
+}

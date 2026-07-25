@@ -1,8 +1,0 @@
-{
-  "description": "Compare minimal, standard, detailed, blocks, and binary character ramps visually.",
-  "mode": "controls",
-  "output": {
-    "mode": "html",
-    "field": "html"
-  }
-}

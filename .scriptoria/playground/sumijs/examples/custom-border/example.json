@@ -1,9 +1,0 @@
-{
-  "description": "Define all eight border characters and asymmetric frame spacing.",
-  "mode": "editor",
-  "editable": true,
-  "output": {
-    "mode": "html",
-    "field": "html"
-  }
-}

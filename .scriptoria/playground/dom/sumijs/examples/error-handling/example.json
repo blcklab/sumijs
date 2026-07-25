@@ -1,0 +1,6 @@
+{
+  "description": "Trigger stable SumiError codes and recover without breaking the interactive preview.",
+  "viewport": {
+    "height": 760
+  }
+}

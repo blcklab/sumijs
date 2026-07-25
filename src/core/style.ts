@@ -1,4 +1,5 @@
 import { colorToHex, interpolateColor, parseColor, rgbToHex } from './colors.js'
+import { cellDisplayWidth } from './display-width.js'
 import { createGrid } from './grid.js'
 import type { AsciiCell, AsciiGrid, GradientDirection, StyleOptions } from '../types.js'
 
@@ -24,13 +25,20 @@ export function applyStyle(grid: AsciiGrid, style: StyleOptions | undefined): As
     style.backgroundColor === undefined ? undefined : colorToHex(style.backgroundColor)
   const direction = style.gradientDirection ?? 'horizontal'
 
-  const rows = grid.rows.map((row, y) =>
-    row.map((item, x): AsciiCell => {
+  const rows = grid.rows.map((row, y) => {
+    let column = 0
+    return row.map((item): AsciiCell => {
+      const itemWidth = cellDisplayWidth(item)
+      const gradientColumn = column + Math.max(0, itemWidth - 1) / 2
+      column += itemWidth
       const isWhitespace = item.character.trim().length === 0
       let foreground = item.foreground ?? solid
       if (gradient !== undefined && (!isWhitespace || style.gradientWhitespace === true)) {
         foreground = rgbToHex(
-          interpolateColor(gradient, gradientPosition(x, y, grid.width, grid.height, direction)),
+          interpolateColor(
+            gradient,
+            gradientPosition(gradientColumn, y, grid.width, grid.height, direction),
+          ),
         )
       }
       return Object.freeze({
@@ -42,7 +50,7 @@ export function applyStyle(grid: AsciiGrid, style: StyleOptions | undefined): As
         ...(style.italic === undefined ? {} : { italic: style.italic }),
         ...(style.underline === undefined ? {} : { underline: style.underline }),
       })
-    }),
-  )
+    })
+  })
   return createGrid(rows, grid.metadata)
 }

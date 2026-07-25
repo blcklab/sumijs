@@ -1,0 +1,6 @@
+{
+  "description": "Rerender a browser widget on a timer and return cleanup for iframe lifecycle safety.",
+  "viewport": {
+    "height": 760
+  }
+}

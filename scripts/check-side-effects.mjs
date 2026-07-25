@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { build } from 'esbuild'
+
+const staticOnly = process.argv.includes('--static-only')
 
 const packageJson = JSON.parse(await readFile('package.json', 'utf8'))
 assert.equal(packageJson.sideEffects, false, 'package.json must declare sideEffects: false')
@@ -29,18 +30,25 @@ for (const forbidden of ['threeD', 'three-d', 'slant', 'shadow']) {
   assert.equal(block.includes(forbidden), false, `block font unexpectedly contains ${forbidden}`)
 }
 
-await build({
-  stdin: {
-    contents:
-      "import { renderText } from './dist/text.js'; import { block } from './dist/fonts/block.js'; console.log(renderText('A', { font: block }).width)",
-    resolveDir: process.cwd(),
-  },
-  bundle: true,
-  write: false,
-  platform: 'browser',
-  format: 'esm',
-  treeShaking: true,
-  logLevel: 'silent',
-})
+if (!staticOnly) {
+  const { build } = await import('esbuild')
+  await build({
+    stdin: {
+      contents:
+        "import { renderText } from './dist/text.js'; import { block } from './dist/fonts/block.js'; console.log(renderText('A', { font: block }).width)",
+      resolveDir: process.cwd(),
+    },
+    bundle: true,
+    write: false,
+    platform: 'browser',
+    format: 'esm',
+    treeShaking: true,
+    logLevel: 'silent',
+  })
+}
 
-process.stdout.write('verified side-effect boundaries and browser tree-shaking\n')
+process.stdout.write(
+  staticOnly
+    ? 'verified static side-effect boundaries\n'
+    : 'verified side-effect boundaries and browser tree-shaking\n',
+)

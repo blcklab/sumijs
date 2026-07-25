@@ -4,7 +4,7 @@ A lightweight, tree-shakeable ASCII art toolkit for text, images, terminals, HTM
 
 SumiJS renders source content into an immutable character grid. Render once, then reuse the result across terminal output, web interfaces, documentation assets, build pipelines, and command-line tools.
 
-- Five independently importable built-in fonts
+- Five independently importable built-in fonts with readable default spacing
 - FIGlet-compatible custom fonts
 - Text layout, wrapping, alignment, gradients, and frames
 - Browser and Node image-decoder adapters
@@ -92,6 +92,7 @@ Start with the [complete documentation](docs/index.md).
 - [React](docs/react.md)
 - [API reference](docs/api-reference.md)
 - [Production checklist](docs/production-checklist.md)
+- [Roadmap](ROADMAP.md)
 
 ## Package entry points
 
@@ -117,3 +118,7 @@ Every public library entry has independent ESM, CommonJS, and matching TypeScrip
 ## License
 
 MIT
+
+## Terminal display width
+
+Alignment, clipping, frames, gradients, and SVG sizing use visual terminal columns. Combining sequences count as one column, while common CJK and emoji graphemes count as two. `AsciiGrid.width` may therefore differ from a row array's cell count.

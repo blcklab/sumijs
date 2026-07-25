@@ -1,0 +1,6 @@
+{
+  "description": "Edit a valid FIGlet font source, parse it, and use the resulting SumiFont immediately.",
+  "viewport": {
+    "height": 980
+  }
+}

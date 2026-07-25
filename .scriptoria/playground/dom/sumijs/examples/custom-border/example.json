@@ -1,0 +1,6 @@
+{
+  "description": "Define all eight border characters and render a custom frame.",
+  "viewport": {
+    "height": 760
+  }
+}

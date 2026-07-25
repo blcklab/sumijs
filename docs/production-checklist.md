@@ -37,3 +37,14 @@ Use this checklist before deploying an application that renders untrusted or fre
 - Log decoding and output-limit failures with request context that does not expose secrets.
 - Test SSR and hydration with the production package version.
 - Verify CLI exit codes in build pipelines.
+
+
+## Release-only browser and metadata checks
+
+```bash
+npm run check:browsers
+npm run profile:image
+npm run check:release-state
+```
+
+The browser gate requires ChromeDriver and Geckodriver. The release-state check requires a committed `package-lock.json` whose package name and version match `package.json`.

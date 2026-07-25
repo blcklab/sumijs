@@ -1,0 +1,6 @@
+{
+  "description": "Render a production-style hero headline that responds to a resizable DOM container.",
+  "viewport": {
+    "height": 760
+  }
+}

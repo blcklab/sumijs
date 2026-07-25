@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { mini } from '../../src/fonts/mini.js'
+import { slant } from '../../src/fonts/slant.js'
 import { renderText } from '../../src/text.js'
 import { builtInFonts, listFonts } from '../../src/fonts/registry.js'
 
@@ -11,6 +13,35 @@ describe('renderText', () => {
       expect(first).toBe(second)
       expect(first.length).toBeGreaterThan(0)
     }
+  })
+
+  it('uses readable full spacing by default for built-in fonts', () => {
+    for (const font of listFonts()) {
+      const selected = builtInFonts[font]
+      const singleWidth = renderText('A', { font: selected }).width
+      const pairWidth = renderText('AA', { font: selected }).width
+      expect(pairWidth).toBeGreaterThan(singleWidth * 2)
+    }
+  })
+
+  it('preserves visible word separators in every layout', () => {
+    for (const layout of ['full', 'fitted', 'smushed'] as const) {
+      const joined = renderText('AA', { layout }).width
+      const separated = renderText('A A', { layout }).width
+      expect(separated).toBeGreaterThan(joined)
+    }
+  })
+
+  it('ships a compact three-row mini font', () => {
+    const result = renderText('MINI', { font: mini })
+    expect(result.height).toBe(3)
+    expect(result.toPlainText()).toContain('█')
+  })
+
+  it('keeps slant glyph rows normalized and readable', () => {
+    const result = renderText('SLANT', { font: slant })
+    expect(result.height).toBe(5)
+    expect(result.grid.rows.every((row) => row.length === result.width)).toBe(true)
   })
 
   it('preserves explicit multiline input', () => {
@@ -42,6 +73,28 @@ describe('renderText', () => {
     expect(result.width).toBe(20)
     expect(result.toPlainText()).toContain('Sumi')
     expect(result.toPlainText()).toContain('╭')
+  })
+
+
+  it('rejects incomplete custom frame characters', () => {
+    expect(() =>
+      renderText('A', {
+        frame: {
+          style: {
+            topLeft: '+',
+          } as never,
+        },
+      }),
+    ).toThrow()
+  })
+
+
+  it('clips from the side selected by alignment', () => {
+    const left = renderText('AB', { width: 5, align: 'left', overflow: 'clip' }).toPlainText()
+    const right = renderText('AB', { width: 5, align: 'right', overflow: 'clip' }).toPlainText()
+    const center = renderText('AB', { width: 5, align: 'center', overflow: 'clip' }).toPlainText()
+    expect(left).not.toBe(right)
+    expect(center).not.toBe(left)
   })
 
   it('handles Unicode and fallback glyphs without splitting surrogate pairs', () => {

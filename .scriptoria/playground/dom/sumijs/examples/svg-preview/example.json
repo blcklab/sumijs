@@ -1,0 +1,6 @@
+{
+  "description": "Generate a real scalable SVG with title, description, background, and sizing controls.",
+  "viewport": {
+    "height": 760
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Compare binary thresholding with and without error-diffusion dithering.",
+  "viewport": {
+    "height": 880
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Reuse one result across plain text, ANSI, HTML, SVG, JSON, and default toString dispatch.",
+  "viewport": {
+    "height": 880
+  }
+}

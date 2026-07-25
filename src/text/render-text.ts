@@ -1,10 +1,12 @@
 import { constrainAndAlign } from '../core/alignment.js'
+import { displayWidth, segmentGraphemes } from '../core/display-width.js'
 import { SumiError, assertNonNegativeInteger } from '../core/errors.js'
 import { applyFrame } from '../core/frame.js'
 import { gridFromStrings } from '../core/grid.js'
 import { SumiRenderResult } from '../core/result.js'
 import { applyStyle } from '../core/style.js'
 import { block } from '../fonts/block.js'
+import { FIGLET_HARDBLANK } from './figlet.js'
 import { joinGlyphs } from './layout.js'
 import type {
   BoxSpacing,
@@ -13,14 +15,6 @@ import type {
   SumiFont,
   TreeShakableRenderTextOptions,
 } from '../types.js'
-
-function graphemes(value: string): string[] {
-  if (typeof Intl.Segmenter === 'function') {
-    const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
-    return Array.from(segmenter.segment(value), (segment) => segment.segment)
-  }
-  return Array.from(value)
-}
 
 function resolveFont(font: TreeShakableRenderTextOptions['font']): SumiFont {
   if (font === undefined || font === 'block') return block
@@ -45,14 +39,20 @@ function renderLogicalLine(
   font: SumiFont,
   options: TreeShakableRenderTextOptions,
 ): string[] {
-  const chars = graphemes(line)
+  const chars = segmentGraphemes(line)
+  if (font.printDirection === 1) chars.reverse()
   if (chars.length === 0) return Array.from({ length: font.height }, () => '')
-  const glyphs = chars.map((character) => glyph(font, character, options.fallbackCharacter ?? '?'))
+  const glyphs = chars.map((character) =>
+    glyph(font, character, options.fallbackCharacter ?? '?').map((row) =>
+      font.hardblank === undefined ? row : row.replaceAll(font.hardblank, FIGLET_HARDBLANK),
+    ),
+  )
   return joinGlyphs(
     glyphs,
     options.layout ?? font.horizontalLayout ?? 'fitted',
     options.letterSpacing ?? 0,
-  )
+    font.horizontalSmushRules,
+  ).map((row) => row.replaceAll(FIGLET_HARDBLANK, ' '))
 }
 
 function spacingTotal(value: number | BoxSpacing | undefined): number {
@@ -71,7 +71,7 @@ function renderedWidth(
   options: TreeShakableRenderTextOptions,
 ): number {
   return renderLogicalLine(line, font, options).reduce(
-    (maximum, row) => Math.max(maximum, row.length),
+    (maximum, row) => Math.max(maximum, displayWidth(row)),
     0,
   )
 }

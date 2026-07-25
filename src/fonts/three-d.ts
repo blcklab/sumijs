@@ -8,6 +8,6 @@ function threeDRows(rows: readonly string[]): readonly string[] {
   return result
 }
 
-export const threeD = buildFont({ name: 'three-d', transform: threeDRows })
+export const threeD = buildFont({ name: 'three-d', layout: 'full', transform: threeDRows })
 
 export default threeD

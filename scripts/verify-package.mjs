@@ -3,10 +3,11 @@ import { chmod, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/pr
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { build } from 'esbuild'
 
 const root = process.cwd()
-const providedArchive = process.argv[2]
+const argumentsList = process.argv.slice(2)
+const runtimeOnly = argumentsList.includes('--runtime-only')
+const providedArchive = argumentsList.find((argument) => !argument.startsWith('--'))
 let archive
 let ownsArchive = false
 let info
@@ -112,20 +113,23 @@ const cli = spawnSync(
 assert.equal(cli.status, 0, cli.stderr)
 assert.equal(cli.stdout.trim(), info.version)
 
-await build({
-  stdin: {
-    contents:
-      "import { renderText } from '@blcklab/sumijs/text'; import { block } from '@blcklab/sumijs/fonts/block'; console.log(renderText('WEB', { font: block }).width)",
-    resolveDir: temp,
-  },
-  absWorkingDir: temp,
-  bundle: true,
-  write: false,
-  platform: 'browser',
-  format: 'esm',
-  treeShaking: true,
-  logLevel: 'silent',
-})
+if (!runtimeOnly) {
+  const { build } = await import('esbuild')
+  await build({
+    stdin: {
+      contents:
+        "import { renderText } from '@blcklab/sumijs/text'; import { block } from '@blcklab/sumijs/fonts/block'; console.log(renderText('WEB', { font: block }).width)",
+      resolveDir: temp,
+    },
+    absWorkingDir: temp,
+    bundle: true,
+    write: false,
+    platform: 'browser',
+    format: 'esm',
+    treeShaking: true,
+    logLevel: 'silent',
+  })
+}
 
 await writeFile(
   join(temp, 'consumer.mts'),
@@ -180,5 +184,5 @@ await readFile(join(packageRoot, 'dist', 'cli', 'main.js'), 'utf8')
 await rm(temp, { recursive: true, force: true })
 if (ownsArchive) await rm(archive, { force: true })
 process.stdout.write(
-  `verified packed package (${info.size} bytes, ${info.files.length} files; ESM, CJS, types, CLI, browser bundle)\n`,
+  `verified packed package (${info.size} bytes, ${info.files.length} files; ESM, CJS, types, CLI${runtimeOnly ? '' : ', browser bundle'})\n`,
 )

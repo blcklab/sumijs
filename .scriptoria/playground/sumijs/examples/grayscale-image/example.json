@@ -1,9 +1,0 @@
-{
-  "description": "Render decoded RGBA pixels directly as an editable grayscale ASCII preview.",
-  "mode": "hybrid",
-  "editable": true,
-  "output": {
-    "mode": "html",
-    "field": "html"
-  }
-}

@@ -22,7 +22,17 @@ async function toBitmapSource(
   }
   if (input instanceof ArrayBuffer) return new Blob([input])
   if (input instanceof Uint8Array) return new Blob([Uint8Array.from(input).buffer])
-  return input as Blob | ImageBitmapSource
+  if (
+    typeof input === 'object' &&
+    input !== null &&
+    'arrayBuffer' in input &&
+    typeof input.arrayBuffer === 'function'
+  ) {
+    return new Blob([await input.arrayBuffer()], {
+      ...(typeof input.type === 'string' ? { type: input.type } : {}),
+    })
+  }
+  return input as ImageBitmapSource
 }
 
 export function createBrowserImageDecoder(options: BrowserImageDecoderOptions = {}): ImageDecoder {

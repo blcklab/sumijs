@@ -1,6 +1,0 @@
-{
-  "description": "Use ResizeObserver and a resizable container to adapt SumiJS width, wrapping, alignment, and font choice to real browser layout.",
-  "viewport": {
-    "height": 680
-  }
-}

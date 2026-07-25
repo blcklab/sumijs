@@ -16,8 +16,14 @@ async function inputBytes(input: ImageInput): Promise<Uint8Array> {
   }
   if (input instanceof ArrayBuffer) return new Uint8Array(input)
   if (input instanceof Uint8Array) return input
-  if (typeof Blob !== 'undefined' && input instanceof Blob)
+  if (
+    typeof input === 'object' &&
+    input !== null &&
+    'arrayBuffer' in input &&
+    typeof input.arrayBuffer === 'function'
+  ) {
     return new Uint8Array(await input.arrayBuffer())
+  }
   throw new SumiError(
     'UNSUPPORTED_INPUT',
     'The Node image decoder supports file paths, URLs, Buffer, Uint8Array, ArrayBuffer, and Blob.',

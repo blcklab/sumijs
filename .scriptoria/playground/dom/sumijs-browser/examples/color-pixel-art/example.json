@@ -1,6 +1,0 @@
-{
-  "description": "Render decoded color pixels into a live browser preview while preserving per-cell RGB foreground colors.",
-  "viewport": {
-    "height": 680
-  }
-}

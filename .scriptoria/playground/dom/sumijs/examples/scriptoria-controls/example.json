@@ -1,0 +1,6 @@
+{
+  "description": "Use controls.json values through the DOM adapter inputs object.",
+  "viewport": {
+    "height": 760
+  }
+}

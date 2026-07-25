@@ -1,9 +1,0 @@
-{
-  "description": "Turn a radial grayscale field into binary ASCII with adjustable threshold and dithering.",
-  "mode": "hybrid",
-  "editable": true,
-  "output": {
-    "mode": "html",
-    "field": "html"
-  }
-}

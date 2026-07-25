@@ -1,0 +1,6 @@
+{
+  "description": "Inspect includePre, includeContainer, inlineStyles, class names, and accessible text.",
+  "viewport": {
+    "height": 860
+  }
+}

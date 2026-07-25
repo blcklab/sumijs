@@ -1,0 +1,6 @@
+{
+  "description": "Compare all built-in image ramps against the same luminance field.",
+  "viewport": {
+    "height": 980
+  }
+}

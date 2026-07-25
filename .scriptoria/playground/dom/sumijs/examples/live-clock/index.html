@@ -1,0 +1,19 @@
+<main class="app">
+  <header class="header">
+    <div>
+      <p class="eyebrow">SumiJS DOM Playground</p>
+      <h1>Live Clock & Cleanup</h1>
+      <p class="lead">This example proves that a DOM runner can own timers and dispose them cleanly.</p>
+    </div>
+  </header>
+  <section class="grid">
+    <aside class="panel controls">
+      <div class="field"><span>Font</span><select id="font"><option selected>mini</option><option>block</option><option>slant</option></select></div><label class="check"><input id="seconds" type="checkbox" checked> Show seconds</label><div class="notice">Scriptoria calls the returned cleanup function and destroys the iframe on Run, Reset, navigation, or disposal.</div>
+    </aside>
+    <section class="panel preview-panel">
+      <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
+      <div class="preview"><div id="art"></div><div class="stat-grid"><div class="stat"><span>Renders</span><strong id="renders">0</strong></div><div class="stat"><span>Last update</span><strong id="updated">—</strong></div></div></div>
+    </section>
+  </section>
+
+</main>
