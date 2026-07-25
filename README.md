@@ -1,6 +1,6 @@
 # SumiJS
 
-A lightweight, tree-shakeable ASCII art toolkit for text, images, terminals, HTML, SVG, and JSON.
+A lightweight ASCII art toolkit for text, images, terminals, HTML, SVG, and JSON.
 
 SumiJS renders source content into an immutable character grid. Render once, then reuse the result across terminal output, web interfaces, documentation assets, build pipelines, and command-line tools.
 
