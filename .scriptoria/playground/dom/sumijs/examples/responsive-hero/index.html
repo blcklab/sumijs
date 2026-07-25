@@ -3,17 +3,41 @@
     <div>
       <p class="eyebrow">SumiJS DOM Playground</p>
       <h1>Responsive Hero Component</h1>
-      <p class="lead">Drag the resize handle to see width-aware ASCII wrapping inside a real page section.</p>
+      <p class="lead">
+        Drag the resize handle to see width-aware ASCII wrapping inside a real page section.
+      </p>
     </div>
   </header>
   <section class="grid">
     <aside class="panel controls">
-      <div class="field"><span>Headline</span><input id="text" value="BUILD SMALL SHIP FAST" maxlength="40"></div><div class="field"><span>Font</span><select id="font"><option>mini</option><option selected>block</option><option>slant</option></select></div><div class="notice">The preview container uses CSS resize and ResizeObserver. SumiJS rerenders only when its measured width changes.</div>
+      <div class="field">
+        <span>Headline</span><input id="text" value="BUILD SMALL SHIP FAST" maxlength="40" />
+      </div>
+      <div class="field">
+        <span>Font</span
+        ><select id="font">
+          <option>mini</option>
+          <option selected>block</option>
+          <option>slant</option>
+        </select>
+      </div>
+      <div class="notice">
+        The preview container uses CSS resize and ResizeObserver. SumiJS rerenders only when its
+        measured width changes.
+      </div>
     </aside>
     <section class="panel preview-panel">
       <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
-      <div class="preview-light"><section class="hero-shell" id="hero-shell"><p class="hero-kicker">BLACK LAB / SUMIJS</p><div id="art"></div><p class="hero-copy">One immutable ASCII grid, reusable across HTML, terminal, SVG, and JSON.</p><button type="button">Explore the API</button></section></div>
+      <div class="preview-light">
+        <section class="hero-shell" id="hero-shell">
+          <p class="hero-kicker">BLACK LAB / SUMIJS</p>
+          <div id="art"></div>
+          <p class="hero-copy">
+            One immutable ASCII grid, reusable across HTML, terminal, SVG, and JSON.
+          </p>
+          <button type="button">Explore the API</button>
+        </section>
+      </div>
     </section>
   </section>
-
 </main>

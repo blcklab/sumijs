@@ -1,4 +1,5 @@
-const sampleFont = "flf2a$ 1 1 1 0 0\n$@@\n!@@\n\"@@\n#@@\n$@@\n%@@\n&@@\n'@@\n(@@\n)@@\n*@@\n+@@\n,@@\n-@@\n.@@\n/@@\n0@@\n1@@\n2@@\n3@@\n4@@\n5@@\n6@@\n7@@\n8@@\n9@@\n:@@\n;@@\n<@@\n=@@\n>@@\n?@@\n@@@\nA@@\nB@@\nC@@\nD@@\nE@@\nF@@\nG@@\nH@@\nI@@\nJ@@\nK@@\nL@@\nM@@\nN@@\nO@@\nP@@\nQ@@\nR@@\nS@@\nT@@\nU@@\nV@@\nW@@\nX@@\nY@@\nZ@@\n[@@\n\\@@\n]@@\n^@@\n_@@\n`@@\na@@\nb@@\nc@@\nd@@\ne@@\nf@@\ng@@\nh@@\ni@@\nj@@\nk@@\nl@@\nm@@\nn@@\no@@\np@@\nq@@\nr@@\ns@@\nt@@\nu@@\nv@@\nw@@\nx@@\ny@@\nz@@\n{@@\n|@@\n}@@\n~@@\n"
+const sampleFont =
+  'flf2a$ 1 1 1 0 0\n$@@\n!@@\n"@@\n#@@\n$@@\n%@@\n&@@\n\'@@\n(@@\n)@@\n*@@\n+@@\n,@@\n-@@\n.@@\n/@@\n0@@\n1@@\n2@@\n3@@\n4@@\n5@@\n6@@\n7@@\n8@@\n9@@\n:@@\n;@@\n<@@\n=@@\n>@@\n?@@\n@@@\nA@@\nB@@\nC@@\nD@@\nE@@\nF@@\nG@@\nH@@\nI@@\nJ@@\nK@@\nL@@\nM@@\nN@@\nO@@\nP@@\nQ@@\nR@@\nS@@\nT@@\nU@@\nV@@\nW@@\nX@@\nY@@\nZ@@\n[@@\n\\@@\n]@@\n^@@\n_@@\n`@@\na@@\nb@@\nc@@\nd@@\ne@@\nf@@\ng@@\nh@@\ni@@\nj@@\nk@@\nl@@\nm@@\nn@@\no@@\np@@\nq@@\nr@@\ns@@\nt@@\nu@@\nv@@\nw@@\nx@@\ny@@\nz@@\n{@@\n|@@\n}@@\n~@@\n'
 
 export function run({ module }) {
   const text = document.querySelector('#text')
@@ -17,13 +18,16 @@ export function run({ module }) {
         font,
         frame: { style: 'single', padding: 1 },
       })
-      document.querySelector('#art').innerHTML = result.toHTML({ ariaLabel: 'Custom FIGlet font preview' })
+      document.querySelector('#art').innerHTML = result.toHTML({
+        ariaLabel: 'Custom FIGlet font preview',
+      })
       success.textContent = `Parsed ${font.name}: ${Object.keys(font.glyphs).length} glyphs, ${font.height} row high.`
       success.classList.remove('hidden')
       document.querySelector('#status').textContent = 'Font parsed'
     } catch (caught) {
       document.querySelector('#art').replaceChildren()
-      error.textContent = caught instanceof module.SumiError ? `${caught.code}: ${caught.message}` : String(caught)
+      error.textContent =
+        caught instanceof module.SumiError ? `${caught.code}: ${caught.message}` : String(caught)
       error.classList.remove('hidden')
       document.querySelector('#status').textContent = 'Invalid font'
     }

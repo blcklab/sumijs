@@ -8,12 +8,36 @@
   </header>
   <section class="grid">
     <aside class="panel controls">
-      <div class="field"><span>Frame style</span><select id="style"><option>single</option><option selected>rounded</option><option>double</option><option>heavy</option></select></div><div class="field"><span>Title</span><input id="title" value="SumiJS"></div><div class="field"><span>Title alignment</span><select id="title-align"><option>left</option><option selected>center</option><option>right</option></select></div><div class="field"><span>Padding: <strong id="padding-value">1</strong></span><input id="padding" type="range" min="0" max="3" value="1"></div><div class="field"><span>Margin: <strong id="margin-value">0</strong></span><input id="margin" type="range" min="0" max="2" value="0"></div>
+      <div class="field">
+        <span>Frame style</span
+        ><select id="style">
+          <option>single</option>
+          <option selected>rounded</option>
+          <option>double</option>
+          <option>heavy</option>
+        </select>
+      </div>
+      <div class="field"><span>Title</span><input id="title" value="SumiJS" /></div>
+      <div class="field">
+        <span>Title alignment</span
+        ><select id="title-align">
+          <option>left</option>
+          <option selected>center</option>
+          <option>right</option>
+        </select>
+      </div>
+      <div class="field">
+        <span>Padding: <strong id="padding-value">1</strong></span
+        ><input id="padding" type="range" min="0" max="3" value="1" />
+      </div>
+      <div class="field">
+        <span>Margin: <strong id="margin-value">0</strong></span
+        ><input id="margin" type="range" min="0" max="2" value="0" />
+      </div>
     </aside>
     <section class="panel preview-panel">
       <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
       <div class="preview"><div id="art"></div></div>
     </section>
   </section>
-
 </main>

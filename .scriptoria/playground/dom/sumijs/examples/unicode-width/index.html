@@ -3,17 +3,35 @@
     <div>
       <p class="eyebrow">SumiJS DOM Playground</p>
       <h1>Unicode Display Width</h1>
-      <p class="lead">SumiJS 0.1.16 measures visual terminal columns instead of raw JavaScript string length.</p>
+      <p class="lead">
+        SumiJS 0.1.16 measures visual terminal columns instead of raw JavaScript string length.
+      </p>
     </div>
   </header>
   <section class="grid">
     <aside class="panel controls">
-      <div class="field"><span>Test text</span><input id="text" value="A界🙂é" maxlength="24"></div><div class="notice">Try CJK characters, emoji, or an e followed by a combining accent. Unsupported font glyphs use the selected fallback.</div><div class="field"><span>Fallback character</span><input id="fallback" value="?" maxlength="2"></div>
+      <div class="field">
+        <span>Test text</span><input id="text" value="A界🙂é" maxlength="24" />
+      </div>
+      <div class="notice">
+        Try CJK characters, emoji, or an e followed by a combining accent. Unsupported font glyphs
+        use the selected fallback.
+      </div>
+      <div class="field">
+        <span>Fallback character</span><input id="fallback" value="?" maxlength="2" />
+      </div>
     </aside>
     <section class="panel preview-panel">
       <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
-      <div class="preview"><div id="art"></div><div class="stat-grid"><div class="stat"><span>JavaScript length</span><strong id="js-length">0</strong></div><div class="stat"><span>Graphemes</span><strong id="graphemes">0</strong></div><div class="stat"><span>Rendered columns</span><strong id="columns">0</strong></div></div><div class="source" id="plain"></div></div>
+      <div class="preview">
+        <div id="art"></div>
+        <div class="stat-grid">
+          <div class="stat"><span>JavaScript length</span><strong id="js-length">0</strong></div>
+          <div class="stat"><span>Graphemes</span><strong id="graphemes">0</strong></div>
+          <div class="stat"><span>Rendered columns</span><strong id="columns">0</strong></div>
+        </div>
+        <div class="source" id="plain"></div>
+      </div>
     </section>
   </section>
-
 </main>

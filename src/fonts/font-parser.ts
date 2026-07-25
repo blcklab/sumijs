@@ -67,8 +67,16 @@ export function parseFont(source: string, name = 'custom'): SumiFont {
     throw new SumiError('MALFORMED_FONT', 'The FIGlet header contains invalid numeric fields.')
   }
   const fields = rawFields.map(Number)
-  const [height, baseline, maxLength, oldLayout, commentLines, printDirection, fullLayout, codetagCount] =
-    fields
+  const [
+    height,
+    baseline,
+    maxLength,
+    oldLayout,
+    commentLines,
+    printDirection,
+    fullLayout,
+    codetagCount,
+  ] = fields
   if (
     !Number.isInteger(height) ||
     (height ?? 0) <= 0 ||
@@ -111,9 +119,7 @@ export function parseFont(source: string, name = 'custom'): SumiFont {
       )
     }
     glyphs[String.fromCodePoint(codePoint)] = Object.freeze(
-      glyphLines.map((line, index) =>
-        removeEndMark(line, endMark!, index === height! - 1),
-      ),
+      glyphLines.map((line, index) => removeEndMark(line, endMark!, index === height! - 1)),
     )
     cursor += height!
   }
@@ -134,7 +140,10 @@ export function parseFont(source: string, name = 'custom'): SumiFont {
   }
 
   let parsedTags = 0
-  while (nextMeaningful() !== undefined && (codetagCount === undefined || parsedTags < codetagCount)) {
+  while (
+    nextMeaningful() !== undefined &&
+    (codetagCount === undefined || parsedTags < codetagCount)
+  ) {
     const tagLine = lines[cursor]!
     const codePoint = parseCodeTag(tagLine)
     if (codePoint === undefined) {

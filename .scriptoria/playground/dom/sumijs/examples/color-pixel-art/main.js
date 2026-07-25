@@ -43,7 +43,9 @@ export async function run({ module }) {
       sampling: 'nearest',
       frame: { style: 'rounded', padding: 1 },
     })
-    document.querySelector('#art').innerHTML = result.toHTML({ ariaLabel: 'Colored pixel art rendered as ASCII' })
+    document.querySelector('#art').innerHTML = result.toHTML({
+      ariaLabel: 'Colored pixel art rendered as ASCII',
+    })
     const colored = result.grid.rows.flat().filter((cell) => cell.foreground !== undefined).length
     document.querySelector('#colored').textContent = String(colored)
     document.querySelector('#dimensions').textContent = `${result.width} × ${result.height}`

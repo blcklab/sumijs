@@ -31,8 +31,6 @@ describe('CLI', () => {
     expect(result.stdout.length).toBeGreaterThan(0)
   })
 
-
-
   it('rejects image-only flags in text mode', () => {
     const quality = run(['HELLO', '--quality', 'fast'])
     const bareColor = run(['HELLO', '--color'])

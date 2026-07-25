@@ -3,7 +3,11 @@ export function run({ module }) {
   const elements = Object.fromEntries(ids.map((id) => [id, document.querySelector(`#${id}`)]))
 
   function render() {
-    const gradient = [elements['color-a'].value, elements['color-b'].value, elements['color-c'].value]
+    const gradient = [
+      elements['color-a'].value,
+      elements['color-b'].value,
+      elements['color-c'].value,
+    ]
     const result = module.renderText(elements.text.value || ' ', {
       font: 'slant',
       layout: 'fitted',

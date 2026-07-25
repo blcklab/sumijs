@@ -42,7 +42,9 @@ export async function run({ module }) {
         color: color.checked,
         quality: 'detailed',
       })
-      document.querySelector('#art').innerHTML = result.toHTML({ ariaLabel: 'Uploaded image converted to ASCII' })
+      document.querySelector('#art').innerHTML = result.toHTML({
+        ariaLabel: 'Uploaded image converted to ASCII',
+      })
       document.querySelector('#width-value').textContent = width.value
       document.querySelector('#status').textContent = `${result.width} × ${result.height}`
     } catch (caught) {

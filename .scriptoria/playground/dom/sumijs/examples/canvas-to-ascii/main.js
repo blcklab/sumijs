@@ -39,7 +39,9 @@ export async function run({ module }) {
       color: color.checked,
       frame: { style: 'rounded', padding: 1 },
     })
-    document.querySelector('#art').innerHTML = result.toHTML({ ariaLabel: 'Canvas converted to ASCII art' })
+    document.querySelector('#art').innerHTML = result.toHTML({
+      ariaLabel: 'Canvas converted to ASCII art',
+    })
     document.querySelector('#width-value').textContent = width.value
     document.querySelector('#status').textContent = `${result.width} × ${result.height}`
   }

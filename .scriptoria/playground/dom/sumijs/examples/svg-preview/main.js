@@ -24,9 +24,11 @@ export function run({ module }) {
     document.querySelector('#status').textContent = 'SVG rendered'
   }
 
-  for (const element of [text, size, background, transparent]) element.addEventListener('input', render)
+  for (const element of [text, size, background, transparent])
+    element.addEventListener('input', render)
   render()
   return () => {
-    for (const element of [text, size, background, transparent]) element.removeEventListener('input', render)
+    for (const element of [text, size, background, transparent])
+      element.removeEventListener('input', render)
   }
 }

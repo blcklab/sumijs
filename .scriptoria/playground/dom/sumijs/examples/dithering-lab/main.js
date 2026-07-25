@@ -33,8 +33,12 @@ export async function run({ module }) {
       module.renderImage(image, { ...common, dither: false }),
       module.renderImage(image, { ...common, dither: true }),
     ])
-    document.querySelector('#plain').innerHTML = plain.toHTML({ ariaLabel: 'Threshold without dithering' })
-    document.querySelector('#dithered').innerHTML = dithered.toHTML({ ariaLabel: 'Threshold with dithering' })
+    document.querySelector('#plain').innerHTML = plain.toHTML({
+      ariaLabel: 'Threshold without dithering',
+    })
+    document.querySelector('#dithered').innerHTML = dithered.toHTML({
+      ariaLabel: 'Threshold with dithering',
+    })
     document.querySelector('#threshold-value').textContent = Number(threshold.value).toFixed(2)
     document.querySelector('#status').textContent = 'Compared'
   }

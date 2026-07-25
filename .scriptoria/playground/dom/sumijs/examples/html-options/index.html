@@ -3,17 +3,30 @@
     <div>
       <p class="eyebrow">SumiJS DOM Playground</p>
       <h1>HTML Formatter Options</h1>
-      <p class="lead">Change formatter options and compare the rendered result with the exact exported markup.</p>
+      <p class="lead">
+        Change formatter options and compare the rendered result with the exact exported markup.
+      </p>
     </div>
   </header>
   <section class="grid">
     <aside class="panel controls">
-      <label class="check"><input id="include-pre" type="checkbox" checked> Include &lt;pre&gt;</label><label class="check"><input id="include-container" type="checkbox" checked> Include container</label><label class="check"><input id="inline-styles" type="checkbox" checked> Inline styles</label><div class="field"><span>ARIA label</span><input id="aria" value="SumiJS HTML banner"></div><div class="field"><span>Accessible text</span><input id="accessible" value="SUMI"></div>
+      <label class="check"
+        ><input id="include-pre" type="checkbox" checked /> Include &lt;pre&gt;</label
+      ><label class="check"
+        ><input id="include-container" type="checkbox" checked /> Include container</label
+      ><label class="check"
+        ><input id="inline-styles" type="checkbox" checked /> Inline styles</label
+      >
+      <div class="field"><span>ARIA label</span><input id="aria" value="SumiJS HTML banner" /></div>
+      <div class="field"><span>Accessible text</span><input id="accessible" value="SUMI" /></div>
     </aside>
     <section class="panel preview-panel">
       <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
-      <div class="preview"><div id="rendered" class="card"></div><h3 class="section-heading">Exported HTML</h3><div class="source" id="source"></div></div>
+      <div class="preview">
+        <div id="rendered" class="card"></div>
+        <h3 class="section-heading">Exported HTML</h3>
+        <div class="source" id="source"></div>
+      </div>
     </section>
   </section>
-
 </main>

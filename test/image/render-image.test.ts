@@ -61,7 +61,6 @@ describe('renderImage', () => {
     ).rejects.toThrow()
   })
 
-
   it('offers lightweight quality presets while preserving balanced defaults', async () => {
     const balanced = await renderImage(blackWhite, { width: 2, height: 1 })
     const explicit = await renderImage(blackWhite, {
@@ -79,7 +78,9 @@ describe('renderImage', () => {
   })
 
   it('rejects wide image-ramp graphemes that would break requested dimensions', async () => {
-    await expect(renderImage(blackWhite, { width: 2, height: 1, characters: ' 🌙' })).rejects.toThrow()
+    await expect(
+      renderImage(blackWhite, { width: 2, height: 1, characters: ' 🌙' }),
+    ).rejects.toThrow()
   })
 
   it('rejects unsafe output dimensions before allocation', async () => {

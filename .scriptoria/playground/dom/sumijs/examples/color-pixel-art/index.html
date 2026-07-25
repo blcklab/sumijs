@@ -3,17 +3,36 @@
     <div>
       <p class="eyebrow">SumiJS DOM Playground</p>
       <h1>Colored Pixel Art</h1>
-      <p class="lead">Every visible character receives the sampled source color through SumiJS HTML output.</p>
+      <p class="lead">
+        Every visible character receives the sampled source color through SumiJS HTML output.
+      </p>
     </div>
   </header>
   <section class="grid">
     <aside class="panel controls">
-      <div class="field"><span>Cell size: <strong id="scale-value">3</strong></span><input id="scale" type="range" min="1" max="6" value="3"></div><label class="check"><input id="grayscale" type="checkbox"> Grayscale colors</label><div class="field"><span>Character set</span><select id="charset"><option>blocks</option><option selected>detailed</option><option>standard</option></select></div>
+      <div class="field">
+        <span>Cell size: <strong id="scale-value">3</strong></span
+        ><input id="scale" type="range" min="1" max="6" value="3" />
+      </div>
+      <label class="check"><input id="grayscale" type="checkbox" /> Grayscale colors</label>
+      <div class="field">
+        <span>Character set</span
+        ><select id="charset">
+          <option>blocks</option>
+          <option selected>detailed</option>
+          <option>standard</option>
+        </select>
+      </div>
     </aside>
     <section class="panel preview-panel">
       <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
-      <div class="preview"><div id="art"></div><div class="stat-grid"><div class="stat"><span>Colored cells</span><strong id="colored">0</strong></div><div class="stat"><span>Dimensions</span><strong id="dimensions">—</strong></div></div></div>
+      <div class="preview">
+        <div id="art"></div>
+        <div class="stat-grid">
+          <div class="stat"><span>Colored cells</span><strong id="colored">0</strong></div>
+          <div class="stat"><span>Dimensions</span><strong id="dimensions">—</strong></div>
+        </div>
+      </div>
     </section>
   </section>
-
 </main>

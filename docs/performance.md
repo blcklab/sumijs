@@ -42,7 +42,6 @@ Move repeated image conversion away from high-frequency UI updates. Cache by sou
 
 Performance depends on font, text length, image dimensions, decoder, runtime, and hardware. Measure the exact production path. The repository benchmark is informational and does not define a cross-machine guarantee.
 
-
 ## Image preset profiling
 
 Use the repository profiler before changing image defaults:

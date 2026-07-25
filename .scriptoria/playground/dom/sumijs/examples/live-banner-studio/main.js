@@ -17,12 +17,15 @@ export function run({ module }) {
   }
 
   function render() {
-    const frameValue = frame.value === 'none' ? false : {
-      style: frame.value,
-      padding: 1,
-      title: 'SumiJS',
-      titleAlign: 'center',
-    }
+    const frameValue =
+      frame.value === 'none'
+        ? false
+        : {
+            style: frame.value,
+            padding: 1,
+            title: 'SumiJS',
+            titleAlign: 'center',
+          }
     const result = module.renderText(text.value || ' ', {
       font: font.value,
       layout: layout.value,

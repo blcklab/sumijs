@@ -3,17 +3,39 @@
     <div>
       <p class="eyebrow">SumiJS DOM Playground</p>
       <h1>Local Image Upload</h1>
-      <p class="lead">Choose a PNG or JPEG. The file stays inside the sandbox and is never uploaded.</p>
+      <p class="lead">
+        Choose a PNG or JPEG. The file stays inside the sandbox and is never uploaded.
+      </p>
     </div>
   </header>
   <section class="grid">
     <aside class="panel controls">
-      <div class="field"><span>Image file</span><input id="file" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="field"><span>Output width: <strong id="width-value">56</strong></span><input id="width" type="range" min="20" max="100" value="56"></div><label class="check"><input id="color" type="checkbox" checked> Color output</label><div class="notice">A generated sample is shown until you choose a local file.</div>
+      <div class="field">
+        <span>Image file</span
+        ><input id="file" type="file" accept="image/png,image/jpeg,image/webp" />
+      </div>
+      <div class="field">
+        <span>Output width: <strong id="width-value">56</strong></span
+        ><input id="width" type="range" min="20" max="100" value="56" />
+      </div>
+      <label class="check"><input id="color" type="checkbox" checked /> Color output</label>
+      <div class="notice">A generated sample is shown until you choose a local file.</div>
     </aside>
     <section class="panel preview-panel">
       <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
-      <div class="preview"><div class="gallery"><article class="card"><h3>Decoded source</h3><canvas id="canvas" width="320" height="180"></canvas></article><article class="card"><h3>ASCII output</h3><div id="art"></div></article></div><div class="error hidden" id="error"></div></div>
+      <div class="preview">
+        <div class="gallery">
+          <article class="card">
+            <h3>Decoded source</h3>
+            <canvas id="canvas" width="320" height="180"></canvas>
+          </article>
+          <article class="card">
+            <h3>ASCII output</h3>
+            <div id="art"></div>
+          </article>
+        </div>
+        <div class="error hidden" id="error"></div>
+      </div>
     </section>
   </section>
-
 </main>

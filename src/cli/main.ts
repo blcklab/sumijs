@@ -74,7 +74,10 @@ function styleOptions(args: ReturnType<typeof parseArgs>): StyleOptions | undefi
   const color = args.flags.color
   const backgroundColor = stringFlag(args, 'background')
   if (gradient !== undefined && gradient.length < 2) {
-    throw new SumiError('INVALID_OPTIONS', '--gradient requires at least two comma-separated colors.')
+    throw new SumiError(
+      'INVALID_OPTIONS',
+      '--gradient requires at least two comma-separated colors.',
+    )
   }
   if (gradientDirection !== undefined && gradient === undefined) {
     throw new SumiError('INVALID_OPTIONS', '--gradient-direction requires --gradient.')

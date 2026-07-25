@@ -45,7 +45,7 @@
       } catch (error) {
         document.body.dataset.status = 'fail'
         status.value = 'fail'
-        status.textContent = error instanceof Error ? error.stack ?? error.message : String(error)
+        status.textContent = error instanceof Error ? (error.stack ?? error.message) : String(error)
       }
     </script>
   </body>

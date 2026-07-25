@@ -15,11 +15,7 @@ function alignRow(row: readonly AsciiCell[], width: number, align: TextAlign): A
   return [...blanks(left), ...row, ...blanks(missing - left)]
 }
 
-function clipRow(
-  row: readonly AsciiCell[],
-  width: number,
-  align: TextAlign,
-): AsciiCell[] {
+function clipRow(row: readonly AsciiCell[], width: number, align: TextAlign): AsciiCell[] {
   const currentWidth = rowDisplayWidth(row)
   if (currentWidth <= width) return [...row]
   const overflow = currentWidth - width

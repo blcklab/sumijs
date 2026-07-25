@@ -38,7 +38,6 @@ Use this checklist before deploying an application that renders untrusted or fre
 - Test SSR and hydration with the production package version.
 - Verify CLI exit codes in build pipelines.
 
-
 ## Release-only browser and metadata checks
 
 ```bash

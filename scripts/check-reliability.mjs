@@ -55,12 +55,11 @@ for (let caseIndex = 0; caseIndex < 120; caseIndex += 1) {
   assert.equal(first.toPlainText(), second.toPlainText())
 }
 
-
 const wideFont = {
   name: 'wide-reliability',
   height: 1,
   horizontalLayout: 'fitted',
-  glyphs: { A: ['A'], B: ['B'], '你': ['你'], ' ': [' '], '?': ['?'] },
+  glyphs: { A: ['A'], B: ['B'], 你: ['你'], ' ': [' '], '?': ['?'] },
 }
 const wide = renderText('A你B', { font: wideFont, width: 6, align: 'right' })
 assert.equal(wide.width, 6)
@@ -121,7 +120,6 @@ for (let caseIndex = 0; caseIndex < 40; caseIndex += 1) {
   assert.deepEqual(first.toJSON(), second.toJSON())
 }
 
-
 for (const quality of ['fast', 'balanced', 'detailed']) {
   const result = await renderImage(
     { width: 2, height: 1, data: new Uint8ClampedArray([0, 0, 0, 255, 255, 255, 255, 255]) },
@@ -149,10 +147,7 @@ for (let width = 1; width <= 24; width += 1) {
 }
 
 await assert.rejects(
-  renderImage(
-    { width: 1, height: 1, data: new Uint8ClampedArray([0, 0, 0, 255]) },
-    { width: 0 },
-  ),
+  renderImage({ width: 1, height: 1, data: new Uint8ClampedArray([0, 0, 0, 255]) }, { width: 0 }),
 )
 
 for (const source of ['', 'not-a-font', 'flf2a$ invalid', 'flf2a$ 0 0 0 0 0']) {

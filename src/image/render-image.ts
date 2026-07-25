@@ -38,7 +38,12 @@ interface ImageQualityDefaults {
 const QUALITY_PRESETS: Readonly<Record<ImageQualityPreset, ImageQualityDefaults>> = Object.freeze({
   fast: Object.freeze({ sampling: 'nearest', charset: 'minimal', dither: false, contrast: 1 }),
   balanced: Object.freeze({ sampling: 'average', charset: 'standard', dither: false, contrast: 1 }),
-  detailed: Object.freeze({ sampling: 'average', charset: 'detailed', dither: true, contrast: 1.05 }),
+  detailed: Object.freeze({
+    sampling: 'average',
+    charset: 'detailed',
+    dither: true,
+    contrast: 1.05,
+  }),
 })
 
 function qualityDefaults(value: ImageQualityPreset | undefined): ImageQualityDefaults {
@@ -67,7 +72,8 @@ function dimensions(
   const ratio = options.cellRatio ?? 0.5
   assertFinitePositive(ratio, 'cellRatio')
   let width = options.width === undefined ? undefined : positiveDimension(options.width, 'width')
-  let height = options.height === undefined ? undefined : positiveDimension(options.height, 'height')
+  let height =
+    options.height === undefined ? undefined : positiveDimension(options.height, 'height')
   if (width === undefined && height === undefined) width = Math.min(80, image.width)
   if (preserve) {
     if (height === undefined && width !== undefined) {

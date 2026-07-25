@@ -52,8 +52,14 @@ assert.equal(
   packageJson.version,
   'packed package version does not match package.json',
 )
-assert.ok(packInfo?.files?.some((file) => file.path === 'README.md'), 'README.md is not packed')
-assert.ok(packInfo?.files?.some((file) => file.path === 'LICENSE'), 'LICENSE is not packed')
+assert.ok(
+  packInfo?.files?.some((file) => file.path === 'README.md'),
+  'README.md is not packed',
+)
+assert.ok(
+  packInfo?.files?.some((file) => file.path === 'LICENSE'),
+  'LICENSE is not packed',
+)
 assert.ok(
   packInfo?.files?.some((file) => file.path === 'dist/cli/main.js' && file.mode === 493),
   'packed CLI is not executable',

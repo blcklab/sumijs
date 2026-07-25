@@ -89,7 +89,11 @@ function borderOf(style: FrameOptions['style']): CustomBorderCharacters {
   }
   for (const key of BORDER_KEYS) {
     const value = style[key]
-    if (typeof value !== 'string' || segmentGraphemes(value).length !== 1 || displayWidth(value) !== 1) {
+    if (
+      typeof value !== 'string' ||
+      segmentGraphemes(value).length !== 1 ||
+      displayWidth(value) !== 1
+    ) {
       throw new SumiError(
         'INVALID_OPTIONS',
         `Custom border ${key} must contain exactly one character.`,
@@ -126,7 +130,6 @@ function titleLine(
     cell(border.topRight),
   ]
 }
-
 
 export function applyFrame(grid: AsciiGrid, options: FrameOptions | false | undefined): AsciiGrid {
   if (options === false || options === undefined) return grid

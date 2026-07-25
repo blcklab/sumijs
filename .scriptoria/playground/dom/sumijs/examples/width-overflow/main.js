@@ -16,13 +16,15 @@ export function run({ module }) {
     })
     document.querySelector('#art').innerHTML = result.toHTML({ ariaLabel: 'Constrained banner' })
     document.querySelector('#width-value').textContent = width.value
-    document.querySelector('#meta').textContent = `Requested ${requested} columns · rendered ${result.width} × ${result.height}`
+    document.querySelector('#meta').textContent =
+      `Requested ${requested} columns · rendered ${result.width} × ${result.height}`
     document.querySelector('#status').textContent = overflow.value
   }
 
   for (const element of [text, width, overflow, align]) element.addEventListener('input', render)
   render()
   return () => {
-    for (const element of [text, width, overflow, align]) element.removeEventListener('input', render)
+    for (const element of [text, width, overflow, align])
+      element.removeEventListener('input', render)
   }
 }

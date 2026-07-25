@@ -8,12 +8,38 @@
   </header>
   <section class="grid">
     <aside class="panel controls">
-      <div class="field"><span>Text</span><input id="text" value="GRID"></div><div class="field"><span>Row</span><select id="row"></select></div><div class="notice">The table below is built from result.toJSON(), not from the visual HTML formatter.</div>
+      <div class="field"><span>Text</span><input id="text" value="GRID" /></div>
+      <div class="field">
+        <span>Row</span
+        ><select id="row"></select>
+      </div>
+      <div class="notice">
+        The table below is built from result.toJSON(), not from the visual HTML formatter.
+      </div>
     </aside>
     <section class="panel preview-panel">
       <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
-      <div class="preview"><div id="art"></div><div class="stat-grid"><div class="stat"><span>Version</span><strong id="version">—</strong></div><div class="stat"><span>Dimensions</span><strong id="dimensions">—</strong></div><div class="stat"><span>Source</span><strong id="source-type">—</strong></div></div><div class="scroll-wrap"><table class="cell-table"><thead><tr><th>#</th><th>Character</th><th>Foreground</th><th>Bold</th></tr></thead><tbody id="cells"></tbody></table></div></div>
+      <div class="preview">
+        <div id="art"></div>
+        <div class="stat-grid">
+          <div class="stat"><span>Version</span><strong id="version">—</strong></div>
+          <div class="stat"><span>Dimensions</span><strong id="dimensions">—</strong></div>
+          <div class="stat"><span>Source</span><strong id="source-type">—</strong></div>
+        </div>
+        <div class="scroll-wrap">
+          <table class="cell-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Character</th>
+                <th>Foreground</th>
+                <th>Bold</th>
+              </tr>
+            </thead>
+            <tbody id="cells"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </section>
-
 </main>

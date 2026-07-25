@@ -9,7 +9,12 @@ export function run({ module }) {
     body.replaceChildren()
     row.forEach((cell, index) => {
       const tr = document.createElement('tr')
-      for (const value of [index, cell.character === ' ' ? 'SPACE' : cell.character, cell.foreground ?? '—', cell.bold === true ? 'yes' : 'no']) {
+      for (const value of [
+        index,
+        cell.character === ' ' ? 'SPACE' : cell.character,
+        cell.foreground ?? '—',
+        cell.bold === true ? 'yes' : 'no',
+      ]) {
         const td = document.createElement('td')
         td.textContent = String(value)
         tr.append(td)
@@ -24,8 +29,12 @@ export function run({ module }) {
       style: { gradient: ['#60a5fa', '#f472b6'], bold: true },
     })
     json = result.toJSON()
-    document.querySelector('#art').innerHTML = result.toHTML({ ariaLabel: 'Serializable grid preview' })
-    rowSelect.replaceChildren(...json.rows.map((_, index) => new Option(`Row ${index + 1}`, String(index))))
+    document.querySelector('#art').innerHTML = result.toHTML({
+      ariaLabel: 'Serializable grid preview',
+    })
+    rowSelect.replaceChildren(
+      ...json.rows.map((_, index) => new Option(`Row ${index + 1}`, String(index))),
+    )
     document.querySelector('#version').textContent = String(json.version)
     document.querySelector('#dimensions').textContent = `${json.width} × ${json.height}`
     document.querySelector('#source-type').textContent = json.metadata.source

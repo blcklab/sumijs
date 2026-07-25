@@ -37,9 +37,7 @@ function smush(left: string, right: string, rules: number): string | undefined {
   if (left === ' ') return right
   if (right === ' ') return left
   if (left === FIGLET_HARDBLANK || right === FIGLET_HARDBLANK) {
-    return (rules & HARDBLANK_RULE) !== 0 &&
-      left === FIGLET_HARDBLANK &&
-      right === FIGLET_HARDBLANK
+    return (rules & HARDBLANK_RULE) !== 0 && left === FIGLET_HARDBLANK && right === FIGLET_HARDBLANK
       ? FIGLET_HARDBLANK
       : undefined
   }

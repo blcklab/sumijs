@@ -18,12 +18,16 @@ export function run({ module }) {
     art.innerHTML = html
     const pre = art.querySelector('pre')
     const hidden = art.querySelector('.sumi-art__accessible')
-    document.querySelector('#inspection').textContent = JSON.stringify({
-      role: pre?.getAttribute('role') ?? 'implicit pre',
-      ariaLabel: pre?.getAttribute('aria-label'),
-      hiddenText: hidden?.textContent,
-      escapedUserText: !html.includes('<script'),
-    }, null, 2)
+    document.querySelector('#inspection').textContent = JSON.stringify(
+      {
+        role: pre?.getAttribute('role') ?? 'implicit pre',
+        ariaLabel: pre?.getAttribute('aria-label'),
+        hiddenText: hidden?.textContent,
+        escapedUserText: !html.includes('<script'),
+      },
+      null,
+      2,
+    )
     document.querySelector('#status').textContent = 'Accessible markup'
   }
 

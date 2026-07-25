@@ -3,17 +3,37 @@
     <div>
       <p class="eyebrow">SumiJS DOM Playground</p>
       <h1>Gradient Builder</h1>
-      <p class="lead">Choose three color stops and render horizontal, vertical, or diagonal gradients.</p>
+      <p class="lead">
+        Choose three color stops and render horizontal, vertical, or diagonal gradients.
+      </p>
     </div>
   </header>
   <section class="grid">
     <aside class="panel controls">
-      <div class="field"><span>Text</span><input id="text" value="GRADIENT" maxlength="20"></div><div class="row"><input id="color-a" type="color" value="#6366f1"><input id="color-b" type="color" value="#ec4899"><input id="color-c" type="color" value="#f59e0b"></div><div class="field"><span>Direction</span><select id="direction"><option>horizontal</option><option>vertical</option><option selected>diagonal</option></select></div><label class="check"><input id="whitespace" type="checkbox"> Color whitespace</label>
+      <div class="field"><span>Text</span><input id="text" value="GRADIENT" maxlength="20" /></div>
+      <div class="row">
+        <input id="color-a" type="color" value="#6366f1" /><input
+          id="color-b"
+          type="color"
+          value="#ec4899"
+        /><input id="color-c" type="color" value="#f59e0b" />
+      </div>
+      <div class="field">
+        <span>Direction</span
+        ><select id="direction">
+          <option>horizontal</option>
+          <option>vertical</option>
+          <option selected>diagonal</option>
+        </select>
+      </div>
+      <label class="check"><input id="whitespace" type="checkbox" /> Color whitespace</label>
     </aside>
     <section class="panel preview-panel">
       <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
-      <div class="preview"><div id="art"></div><div class="source" id="colors"></div></div>
+      <div class="preview">
+        <div id="art"></div>
+        <div class="source" id="colors"></div>
+      </div>
     </section>
   </section>
-
 </main>

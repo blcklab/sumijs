@@ -75,7 +75,6 @@ describe('renderText', () => {
     expect(result.toPlainText()).toContain('╭')
   })
 
-
   it('rejects incomplete custom frame characters', () => {
     expect(() =>
       renderText('A', {
@@ -87,7 +86,6 @@ describe('renderText', () => {
       }),
     ).toThrow()
   })
-
 
   it('clips from the side selected by alignment', () => {
     const left = renderText('AB', { width: 5, align: 'left', overflow: 'clip' }).toPlainText()

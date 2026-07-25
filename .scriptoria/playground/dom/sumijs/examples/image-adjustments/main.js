@@ -31,8 +31,11 @@ export async function run({ module }) {
       transparentCharacter: '·',
       quality: 'detailed',
     })
-    document.querySelector('#art').innerHTML = result.toHTML({ ariaLabel: 'Adjusted image as ASCII art' })
-    for (const name of ['brightness', 'contrast', 'gamma']) document.querySelector(`#${name}-value`).textContent = Number(elements[name].value).toFixed(2)
+    document.querySelector('#art').innerHTML = result.toHTML({
+      ariaLabel: 'Adjusted image as ASCII art',
+    })
+    for (const name of ['brightness', 'contrast', 'gamma'])
+      document.querySelector(`#${name}-value`).textContent = Number(elements[name].value).toFixed(2)
     document.querySelector('#status').textContent = `${result.width} × ${result.height}`
   }
 

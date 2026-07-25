@@ -8,12 +8,25 @@
   </header>
   <section class="grid">
     <aside class="panel controls">
-      <div class="field"><span>Text</span><input id="text" value="SVG"></div><div class="field"><span>Font size: <strong id="size-value">18</strong></span><input id="size" type="range" min="10" max="34" value="18"></div><div class="field"><span>Background</span><input id="background" type="color" value="#0f172a"></div><label class="check"><input id="transparent" type="checkbox"> Transparent background</label>
+      <div class="field"><span>Text</span><input id="text" value="SVG" /></div>
+      <div class="field">
+        <span>Font size: <strong id="size-value">18</strong></span
+        ><input id="size" type="range" min="10" max="34" value="18" />
+      </div>
+      <div class="field">
+        <span>Background</span><input id="background" type="color" value="#0f172a" />
+      </div>
+      <label class="check"><input id="transparent" type="checkbox" /> Transparent background</label>
     </aside>
     <section class="panel preview-panel">
       <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
-      <div class="preview-light"><div id="svg" class="svg-stage"></div><div class="stat-grid"><div class="stat"><span>Markup bytes</span><strong id="bytes">0</strong></div><div class="stat"><span>Grid</span><strong id="grid-size">—</strong></div></div></div>
+      <div class="preview-light">
+        <div id="svg" class="svg-stage"></div>
+        <div class="stat-grid">
+          <div class="stat"><span>Markup bytes</span><strong id="bytes">0</strong></div>
+          <div class="stat"><span>Grid</span><strong id="grid-size">—</strong></div>
+        </div>
+      </div>
     </section>
   </section>
-
 </main>

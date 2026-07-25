@@ -3,17 +3,43 @@
     <div>
       <p class="eyebrow">SumiJS DOM Playground</p>
       <h1>Canvas to ASCII</h1>
-      <p class="lead">SumiJS accepts a DecodedImage directly, so browser Canvas data needs no decoder dependency.</p>
+      <p class="lead">
+        SumiJS accepts a DecodedImage directly, so browser Canvas data needs no decoder dependency.
+      </p>
     </div>
   </header>
   <section class="grid">
     <aside class="panel controls">
-      <div class="field"><span>Output width: <strong id="width-value">48</strong></span><input id="width" type="range" min="20" max="80" value="48"></div><div class="field"><span>Quality</span><select id="quality"><option>fast</option><option selected>balanced</option><option>detailed</option></select></div><label class="check"><input id="color" type="checkbox" checked> Preserve sampled colors</label>
+      <div class="field">
+        <span>Output width: <strong id="width-value">48</strong></span
+        ><input id="width" type="range" min="20" max="80" value="48" />
+      </div>
+      <div class="field">
+        <span>Quality</span
+        ><select id="quality">
+          <option>fast</option>
+          <option selected>balanced</option>
+          <option>detailed</option>
+        </select>
+      </div>
+      <label class="check"
+        ><input id="color" type="checkbox" checked /> Preserve sampled colors</label
+      >
     </aside>
     <section class="panel preview-panel">
       <div class="preview-toolbar"><span>Live preview</span><span id="status">Ready</span></div>
-      <div class="preview"><div class="gallery"><article class="card"><h3>Canvas source</h3><canvas id="canvas" width="320" height="180"></canvas></article><article class="card"><h3>ASCII result</h3><div id="art"></div></article></div></div>
+      <div class="preview">
+        <div class="gallery">
+          <article class="card">
+            <h3>Canvas source</h3>
+            <canvas id="canvas" width="320" height="180"></canvas>
+          </article>
+          <article class="card">
+            <h3>ASCII result</h3>
+            <div id="art"></div>
+          </article>
+        </div>
+      </div>
     </section>
   </section>
-
 </main>

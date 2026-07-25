@@ -38,34 +38,34 @@ function renderImage(input: ImageInput, options?: RenderImageOptions): Promise<R
 
 Important options:
 
-| Option                 | Type                        | Default                    |
-| ---------------------- | --------------------------- | -------------------------- |
-| `quality`              | `fast`, `balanced`, `detailed` | `balanced`              |
-| `decoder`              | `ImageDecoder`              | required for encoded input |
-| `width`                | positive number             | up to 80/source width      |
-| `height`               | positive number             | derived                    |
-| `preserveAspectRatio`  | boolean                     | `true`                     |
-| `cellRatio`            | positive number             | `0.5`                      |
-| `charset`              | built-in character-set name | `standard`                 |
-| `characters`           | string                      | selected character set     |
-| `sampling`             | `average` or `nearest`      | `average`                  |
-| `invert`               | boolean                     | `false`                    |
-| `grayscale`            | boolean                     | `false`                    |
-| `color`                | boolean                     | `false`                    |
-| `background`           | color                       | black                      |
-| `transparentCharacter` | string                      | space                      |
-| `alphaThreshold`       | number from 0 to 255        | `0`                        |
-| `contrast`             | non-negative number         | `1`                        |
-| `brightness`           | number from -1 to 1         | `0`                        |
-| `gamma`                | positive number             | `1`                        |
-| `threshold`            | number from 0 to 1          | none                       |
-| `dither`               | boolean                     | `false`                    |
-| `luminance`            | custom function             | relative luminance         |
-| `style`                | `StyleOptions`              | none                       |
-| `frame`                | `FrameOptions` or `false`   | none                       |
-| `align`                | text alignment              | `left`                     |
-| `outputWidth`          | number                      | rendered width             |
-| `limits`               | `ImageSafetyLimits`         | safe defaults              |
+| Option                 | Type                           | Default                    |
+| ---------------------- | ------------------------------ | -------------------------- |
+| `quality`              | `fast`, `balanced`, `detailed` | `balanced`                 |
+| `decoder`              | `ImageDecoder`                 | required for encoded input |
+| `width`                | positive number                | up to 80/source width      |
+| `height`               | positive number                | derived                    |
+| `preserveAspectRatio`  | boolean                        | `true`                     |
+| `cellRatio`            | positive number                | `0.5`                      |
+| `charset`              | built-in character-set name    | `standard`                 |
+| `characters`           | string                         | selected character set     |
+| `sampling`             | `average` or `nearest`         | `average`                  |
+| `invert`               | boolean                        | `false`                    |
+| `grayscale`            | boolean                        | `false`                    |
+| `color`                | boolean                        | `false`                    |
+| `background`           | color                          | black                      |
+| `transparentCharacter` | string                         | space                      |
+| `alphaThreshold`       | number from 0 to 255           | `0`                        |
+| `contrast`             | non-negative number            | `1`                        |
+| `brightness`           | number from -1 to 1            | `0`                        |
+| `gamma`                | positive number                | `1`                        |
+| `threshold`            | number from 0 to 1             | none                       |
+| `dither`               | boolean                        | `false`                    |
+| `luminance`            | custom function                | relative luminance         |
+| `style`                | `StyleOptions`                 | none                       |
+| `frame`                | `FrameOptions` or `false`      | none                       |
+| `align`                | text alignment                 | `left`                     |
+| `outputWidth`          | number                         | rendered width             |
+| `limits`               | `ImageSafetyLimits`            | safe defaults              |
 
 ## Image decoders
 

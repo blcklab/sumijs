@@ -16,7 +16,9 @@ export function run({ module }) {
       align: 'left',
       style: { gradient: ['#4f46e5', '#db2777'], gradientDirection: 'diagonal', bold: true },
     })
-    document.querySelector('#art').innerHTML = result.toHTML({ ariaLabel: `${text.value} hero heading` })
+    document.querySelector('#art').innerHTML = result.toHTML({
+      ariaLabel: `${text.value} hero heading`,
+    })
     document.querySelector('#status').textContent = `${columns} columns`
   }
 

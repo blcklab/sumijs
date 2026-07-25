@@ -10,9 +10,16 @@ export function run({ module }) {
       width: 46,
       lineSpacing: Number(spacing.value),
       style: { gradient: ['#38bdf8', '#a78bfa'], gradientDirection: 'vertical' },
-      frame: { style: 'double', padding: { top: 1, right: 2, bottom: 1, left: 2 }, title: 'POSTER', titleAlign: 'center' },
+      frame: {
+        style: 'double',
+        padding: { top: 1, right: 2, bottom: 1, left: 2 },
+        title: 'POSTER',
+        titleAlign: 'center',
+      },
     })
-    document.querySelector('#art').innerHTML = result.toHTML({ ariaLabel: 'Multiline ASCII poster' })
+    document.querySelector('#art').innerHTML = result.toHTML({
+      ariaLabel: 'Multiline ASCII poster',
+    })
     document.querySelector('#spacing-value').textContent = spacing.value
     document.querySelector('#status').textContent = `${result.width} × ${result.height}`
   }
