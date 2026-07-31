@@ -5,7 +5,6 @@
   <img src="https://img.shields.io/github/license/blcklab/sumijs?style=flat-square" alt="license" />
 </p>
 
-
 <p align="center">
  <img
   src="https://cdn.jsdelivr.net/gh/blcklab/sumijs@master/docs/logo.png"
@@ -13,8 +12,6 @@
   width="110"
 />
 </p>
-
-
 
 A lightweight ASCII art toolkit for text, images, terminals, HTML, SVG, and JSON.
 
