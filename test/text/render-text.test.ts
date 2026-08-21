@@ -95,6 +95,13 @@ describe('renderText', () => {
     expect(center).not.toBe(left)
   })
 
+  it('renders built-in lowercase glyphs without converting them to uppercase', () => {
+    const lowercase = renderText('scriptoria').toPlainText()
+    const uppercase = renderText('SCRIPTORIA').toPlainText()
+    expect(lowercase).not.toBe(uppercase)
+    expect(lowercase.length).toBeGreaterThan(0)
+  })
+
   it('handles Unicode and fallback glyphs without splitting surrogate pairs', () => {
     const result = renderText('A🌙B').toPlainText()
     expect(result.length).toBeGreaterThan(0)
