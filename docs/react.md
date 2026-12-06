@@ -1,57 +1,25 @@
-# React integration
+# React
 
-Memoize ASCII generation from the values that actually affect the output.
-
-## Text component
+Render the banner as text and preserve its spacing with CSS. React can render this on the server or in the browser.
 
 ```tsx
-import { useMemo } from 'react'
+import { mini } from '@blcklab/sumijs/fonts/mini'
 import { renderText } from '@blcklab/sumijs/text'
-import { block } from '@blcklab/sumijs/fonts/block'
 
 export function AsciiHeading({ text }: { text: string }) {
-  const html = useMemo(
-    () =>
-      renderText(text, {
-        font: block,
-        style: { color: '#8b5cf6' },
-      }).toHTML({ includePre: false, ariaLabel: text }),
-    [text],
-  )
-
   return (
-    <pre className="ascii-heading" aria-label={text} dangerouslySetInnerHTML={{ __html: html }} />
+    <h1 aria-label={text}>
+      <span
+        aria-hidden="true"
+        style={{ display: 'block', whiteSpace: 'pre', fontFamily: 'monospace' }}
+      >
+        {renderText(text, { font: mini }).toPlainText()}
+      </span>
+    </h1>
   )
 }
 ```
 
-SumiJS escapes its generated HTML. Keep the returned string isolated from unrelated untrusted markup.
+For styled output inside an existing `<pre>`, use `toHTML({ includePre: false })` and pass the returned string to `dangerouslySetInnerHTML`. Keep other user-provided markup out of that string.
 
-## Server rendering
-
-Text rendering and HTML/SVG formatting are safe to call in server components because they do not require browser globals.
-
-## Client-side images
-
-Use an effect for browser decoding and cancel stale updates when the source changes.
-
-```tsx
-useEffect(() => {
-  let active = true
-
-  async function load() {
-    const result = await renderImage(src, {
-      decoder: createBrowserImageDecoder(),
-      width: 64,
-    })
-    if (active) setHtml(result.toHTML({ includePre: false, ariaLabel: alt }))
-  }
-
-  void load()
-  return () => {
-    active = false
-  }
-}, [src, alt])
-```
-
-For repeated assets, cache the serialized result above the component layer rather than decoding the same file for every mount.
+For images, run the [browser decoder](image-rendering.md#browser) in an effect. Handle failed loads and ignore results from requests that finish after the source changes or the component unmounts.

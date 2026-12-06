@@ -1,39 +1,27 @@
-# SumiJS documentation
+# SumiJS docs
 
-SumiJS converts text and images into reusable ASCII-art grids for websites, terminals, documentation, build pipelines, and command-line workflows. The same rendered result can be formatted as plain text, ANSI, HTML, SVG, or JSON without rendering the source again.
+SumiJS turns text and images into ASCII art for terminals and the web. Start with a short example, then pick the guide for what you want to make.
 
-## Start here
+## Make ASCII art
 
-- [Getting started](getting-started.md) — install SumiJS and render your first banner.
-- [Text rendering](text-rendering.md) — fonts, layout, wrapping, alignment, and multiline input.
-- [Image rendering](image-rendering.md) — convert decoded or encoded images into ASCII.
-- [Output formats](output-formats.md) — plain text, terminal color, HTML, SVG, and JSON.
-- [CLI](cli.md) — generate ASCII output from a terminal or CI job.
-- [Interactive Playground](playground.md) — edit browser-safe text and decoded-image examples in Scriptoria.
+- [Getting started](getting-started.md)
+- [Text and layout](text-rendering.md)
+- [Images](image-rendering.md)
+- [Built-in fonts](fonts.md) and [font gallery](font-gallery.md)
+- [Custom FIGlet fonts](custom-fonts.md)
+- [Styling](styling.md) and [frames](frames-and-layout.md)
+- [Output formats](output-formats.md)
+- [CLI](cli.md) and [interactive playground](playground.md)
 
-## Integration guides
+## Use it in an app
 
-- [Browser applications](browser.md)
-- [Node.js applications](node.md)
-- [Vue 3](vue.md)
-- [React](react.md)
-
-## Production guides
-
-- [Accessibility](accessibility.md)
-- [Security](security.md)
-- [Performance](performance.md)
-- [Package entry points](package-entries.md)
-- [Production checklist](production-checklist.md)
-- [Troubleshooting](troubleshooting.md)
+- [Browser](browser.md), [Node.js](node.md), [React](react.md), and [Vue](vue.md)
+- [Accessibility](accessibility.md) and [security](security.md)
+- [Performance](performance.md) and [troubleshooting](troubleshooting.md)
 
 ## Reference
 
-- [Fonts](fonts.md)
-- [Built-in font gallery](font-gallery.md)
-- [Custom FIGlet fonts](custom-fonts.md)
-- [Styling](styling.md)
-- [Frames and layout](frames-and-layout.md)
 - [API reference](api-reference.md)
+- [Package entry points](package-entries.md)
 - [Errors](errors.md)
-- [Compatibility and versioning](compatibility.md)
+- [Compatibility](compatibility.md)

@@ -1,61 +1,28 @@
-# Vue 3 integration
+# Vue 3
 
-Render ASCII content from computed state and avoid regenerating it when unrelated component state changes.
-
-## Text component
+Use a computed value so the banner updates when the input text changes. This works during server rendering too.
 
 ```vue
 <script setup lang="ts">
 import { computed } from 'vue'
-import { renderText } from '@blcklab/sumijs/text'
 import { block } from '@blcklab/sumijs/fonts/block'
+import { renderText } from '@blcklab/sumijs/text'
 
-const props = defineProps<{
-  text: string
-}>()
+const props = defineProps<{ text: string }>()
 
 const html = computed(() =>
   renderText(props.text, {
     font: block,
-    style: {
-      gradient: ['#6366f1', '#ec4899'],
-    },
-  }).toHTML({
-    includePre: false,
-    ariaLabel: props.text,
-  }),
+    style: { gradient: ['#6366f1', '#ec4899'] },
+  }).toHTML({ includePre: false }),
 )
 </script>
 
 <template>
-  <pre class="ascii-logo" :aria-label="text" v-html="html" />
+  <pre :aria-label="text" v-html="html" />
 </template>
 ```
 
-The output is escaped by SumiJS. Do not concatenate unrelated untrusted HTML around it before assigning through `v-html`.
+Pass SumiJS's HTML directly to `v-html`. Keep other user-provided markup out of that string. Use the same text, options, and package version on the server and client.
 
-## SSR
-
-Text rendering and HTML generation do not depend on browser globals, so the component can render on the server. Ensure the server and client use the same input, options, and package version to avoid hydration differences.
-
-## Browser images
-
-Decode images in `onMounted()` because Canvas APIs are required during decoding.
-
-```ts
-import { onMounted, ref } from 'vue'
-import { renderImage } from '@blcklab/sumijs/image'
-import { createBrowserImageDecoder } from '@blcklab/sumijs/image/browser'
-
-const html = ref('')
-
-onMounted(async () => {
-  const result = await renderImage('/logo.png', {
-    decoder: createBrowserImageDecoder(),
-    width: 60,
-  })
-  html.value = result.toHTML({ includePre: false, ariaLabel: 'Logo' })
-})
-```
-
-Handle loading and decoding errors in the component state so a failed asset does not leave an empty interface without explanation.
+For images, call the [browser decoder](image-rendering.md#browser) after the component mounts and show an error if loading fails.

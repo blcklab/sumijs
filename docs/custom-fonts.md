@@ -1,63 +1,35 @@
 # Custom FIGlet fonts
 
-SumiJS can parse FIGlet-compatible `.flf` content at runtime. Keep font loading separate from rendering so the same parsed font can be reused.
+Load a `.flf` file once and reuse the returned font with `renderText()`. Give it a name if you want to identify it in the rendered grid.
 
-## Parse a string
+## Parse a font string
 
-```ts
+```js
 import { parseFont } from '@blcklab/sumijs/fonts'
 import { renderText } from '@blcklab/sumijs/text'
 
 const font = parseFont(fontSource, 'brand')
-const result = renderText('BRAND', { font })
+const art = renderText('Brand', { font })
 ```
 
-The parser reads the standard ASCII range, optional legacy German glyphs, and code-tagged Unicode glyphs. It validates header metadata, print direction, layout bits, code-tag counts, glyph rows, and a consistent end marker.
+## Load a URL in the browser
 
-## Load in a browser
-
-```ts
+```js
 import { loadFontFromURL } from '@blcklab/sumijs/fonts'
 
-const font = await loadFontFromURL('/fonts/brand.flf', {
-  name: 'brand',
-})
+const font = await loadFontFromURL('/fonts/brand.flf', { name: 'brand' })
 ```
 
-A custom `fetch` implementation can be supplied:
+For another origin, configure CORS. You can also pass a custom `fetch` function in the options.
 
-```ts
-const font = await loadFontFromURL(fontUrl, {
-  fetch: authenticatedFetch,
-  name: 'private-brand',
-})
-```
+## Load a file in Node.js
 
-The URL is requested only when `loadFontFromURL()` is called. Browser CORS rules still apply.
-
-## Load from Node.js
-
-```ts
+```js
 import { loadFontFromFile } from '@blcklab/sumijs/fonts/node'
 
 const font = await loadFontFromFile('./assets/brand.flf', 'brand')
 ```
 
-The Node loader is isolated in `@blcklab/sumijs/fonts/node`, so browser bundles do not include filesystem imports.
+## Supported FIGlet features
 
-## Cache parsed fonts
-
-Parsing is deterministic. Parse once at startup or build time and reuse the returned immutable font object.
-
-```ts
-const fonts = new Map<string, SumiFont>()
-fonts.set('brand', await loadFontFromURL('/fonts/brand.flf'))
-```
-
-## Error handling
-
-Invalid font data throws `SumiError` with code `MALFORMED_FONT`. Network failures are also reported as `MALFORMED_FONT` with the HTTP status in the message. See [Errors](errors.md).
-
-## Compatibility scope
-
-SumiJS supports the FIGlet metadata needed for horizontal full, fitted, and smushed rendering, including controlled smush-rule bits and right-to-left print direction. The parser accepts decimal, hexadecimal, and legacy octal code tags. Vertical layout rules are preserved neither in the public font model nor the renderer because SumiJS currently renders horizontal banners only.
+SumiJS renders horizontal banners and supports full, fitted, and smushed layouts, smush rules, and right-to-left print direction. The parser reads standard ASCII, legacy German glyphs, and code-tagged Unicode glyphs. Invalid font data throws a [`MALFORMED_FONT` error](errors.md).

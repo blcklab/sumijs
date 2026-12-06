@@ -1,42 +1,21 @@
 # Accessibility
 
-ASCII art is visual presentation. Always provide a readable text equivalent when the content communicates a name, heading, status, or instruction.
+If the art communicates a name, heading, or status, give it a readable text equivalent.
 
-## HTML labels
+## HTML and SVG
 
-```ts
-result.toHTML({
-  ariaLabel: 'SumiJS',
-  accessibleText: 'SumiJS',
+```js
+const html = art.toHTML({ ariaLabel: 'SumiJS' })
+const svg = art.toSVG({
+  title: 'SumiJS',
+  description: 'A wordmark in purple ASCII lettering',
 })
 ```
 
-`ariaLabel` labels the generated element. `accessibleText` adds a readable text equivalent for configurations that include the accessibility container.
+With HTML, `ariaLabel` names the generated `<pre>`. `accessibleText` adds a visually hidden text equivalent. When you supply your own markup around the art, add the label to that markup. If your Content Security Policy blocks inline styles, supply the text equivalent in your markup and style it in your stylesheet.
 
 ## Decorative art
 
-When the ASCII is purely decorative, keep the meaningful text elsewhere in the interface and mark the decorative wrapper as hidden from assistive technology.
+If a nearby heading already says the same thing, use `aria-hidden="true"` on the art wrapper and leave the heading available.
 
-```html
-<div aria-hidden="true">…generated art…</div>
-<h1>SumiJS</h1>
-```
-
-## SVG
-
-Provide a `title`, and add a `description` when the image conveys more than a short label.
-
-```ts
-result.toSVG({
-  title: 'SumiJS logo',
-  description: 'The word SumiJS rendered with a purple gradient',
-})
-```
-
-## Color and contrast
-
-Do not rely on gradient or ANSI color alone to communicate state. Test foreground and background combinations in the final environment. Terminal themes vary, and a color that works on a dark terminal may be unreadable on a light one.
-
-## Motion and updates
-
-SumiJS does not animate output. If an application repeatedly replaces ASCII content, manage live-region behavior deliberately so screen readers are not interrupted by decorative updates.
+Check contrast in the final terminal theme or page. Pair color-coded states with text, and keep decorative updates out of live regions.

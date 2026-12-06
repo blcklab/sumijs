@@ -1,86 +1,41 @@
 # Getting started
 
-## Requirements
-
-SumiJS supports Node.js 20 or newer. Browser entry points target modern evergreen browsers. The text renderer, formatters, built-in fonts, and decoded-image renderer have no runtime dependencies.
-
-Node image decoding uses the optional `sharp` package. Install it only in applications that decode PNG, JPEG, WebP, AVIF, GIF, TIFF, or other encoded image files on the server.
-
-## Install
+Install SumiJS in a Node.js 20+ project or a web app.
 
 ```bash
 npm install @blcklab/sumijs
 ```
 
-For Node image decoding:
+## Make a banner
 
-```bash
-npm install @blcklab/sumijs sharp
-```
-
-## Render text
-
-The root entry is the most convenient API. It includes the built-in font registry, allowing fonts to be selected by name.
-
-```ts
+```js
 import { renderText } from '@blcklab/sumijs'
 
-const result = renderText('SUMI', {
-  font: 'slant',
-  layout: 'fitted',
-})
+const art = renderText('Hello', { font: 'slant', layout: 'fitted' })
 
-console.log(result.toPlainText())
+console.log(art.toPlainText())
 ```
 
-For the smallest browser bundle, import the text core and one font explicitly:
+Pick another style in the [font gallery](font-gallery.md).
 
-```ts
-import { renderText } from '@blcklab/sumijs/text'
-import { block } from '@blcklab/sumijs/fonts/block'
+## Show it on a page
 
-const result = renderText('SUMI', { font: block })
-```
+Use the same result to make HTML. `toHTML()` includes a `<pre>` so the rows stay aligned.
 
-The specialized `@blcklab/sumijs/text` entry accepts the default `block` string or a `SumiFont` object. Import additional fonts through their dedicated subpaths.
-
-## Display HTML
-
-```ts
-const target = document.querySelector<HTMLElement>('#ascii-logo')
+```js
+const target = document.querySelector('#ascii-logo')
 
 if (target) {
-  target.innerHTML = result.toHTML({
-    includePre: false,
-    ariaLabel: 'SumiJS',
-  })
+  target.innerHTML = art.toHTML({ ariaLabel: 'Hello' })
 }
 ```
 
-SumiJS escapes generated HTML content and validates supported color values. See [Security](security.md) for trust-boundary guidance.
+Call `art.toSVG()` when you want a standalone SVG. See [output formats](output-formats.md) for ANSI and JSON examples.
 
-## Render an image in Node.js
-
-```ts
-import { renderImage } from '@blcklab/sumijs/image'
-import { createNodeImageDecoder } from '@blcklab/sumijs/image/node'
-
-const result = await renderImage('./logo.png', {
-  decoder: createNodeImageDecoder(),
-  width: 72,
-  charset: 'detailed',
-  color: true,
-})
-
-console.log(result.toANSI())
-```
-
-## Use the command line
+## Try it in a terminal
 
 ```bash
-npx @blcklab/sumijs "HELLO" --font slant
-npx @blcklab/sumijs "HELLO" --format svg --out hello.svg
-npx @blcklab/sumijs --image ./logo.png --width 60 --color
+npx @blcklab/sumijs "Hello" --out hello.svg
 ```
 
-Continue with [Text rendering](text-rendering.md), [Image rendering](image-rendering.md), or the [CLI guide](cli.md).
+See the [CLI guide](cli.md) for more commands, or follow the [image guide](image-rendering.md) to convert an image.

@@ -49,6 +49,7 @@ const forbidden = [
   'scripts/',
   'docs/',
   '.github/',
+  '.internal/',
   'coverage/',
   'BUILD_REPORT.md',
   'PUBLISHING.md',

@@ -1,40 +1,17 @@
 # Security
 
-SumiJS treats rendering and decoding as separate trust boundaries. The library validates its own generated markup and dimensions, while the application controls which sources may be loaded.
+SumiJS escapes text and attributes in HTML and SVG and validates colors before writing styles. Insert the generated output directly and keep other untrusted markup separate.
 
-## HTML and SVG output
+## Remote files
 
-Text and attribute values are escaped before HTML or SVG serialization. Supported colors are parsed through a strict grammar before they are written into styles. SumiJS does not use `eval`, `Function`, script injection, or dynamic code generation.
+If users can supply image or font URLs, your app controls which destinations are allowed. For server-side requests, restrict destinations and redirects, block private-network addresses, and set request timeouts and response size limits. Keep credentials scoped to trusted origins.
 
-Do not combine a generated string with unrelated untrusted HTML before inserting it into the document.
+## File and output limits
 
-## Remote URLs
+SumiJS checks decoded source pixels and output dimensions before allocating the grid. The defaults are 40 million source pixels, 2,000 columns, 2,000 rows, and 1 million output cells. You can lower these with `limits` in [`renderImage()`](api-reference.md#renderimageinput-options).
 
-Font and image loaders perform a request only when explicitly called. The application remains responsible for deciding which URLs are allowed.
+Cap uploads and response sizes before decoding. Image decoders may allocate memory before SumiJS sees the pixels. Cap downloaded font sizes before parsing them too.
 
-For server applications:
+## Report a vulnerability
 
-- Restrict protocols to HTTP and HTTPS when remote loading is enabled.
-- Reject private-network and metadata-service destinations when accepting user URLs.
-- Apply request timeouts, response-size limits, and redirect limits.
-- Avoid forwarding application credentials to untrusted origins.
-
-SumiJS does not implement a network allowlist because deployment trust policies differ.
-
-## Image resource limits
-
-`renderImage()` validates source pixels, width, height, and total output cells before allocating the output grid. Keep the defaults or configure lower limits for public APIs.
-
-Decoders may allocate memory before SumiJS receives decoded pixels. Apply upload and request limits before passing encoded data to `sharp` or browser image APIs.
-
-## Custom fonts
-
-Malformed fonts are rejected with `MALFORMED_FONT`. A valid font can still be large, so limit downloaded font size before parsing user-controlled data.
-
-## Terminal output
-
-ANSI sequences are generated from validated style metadata. Plain-text output never includes generated ANSI styling. User input is rendered through font glyphs rather than copied into terminal control sequences.
-
-## Reporting vulnerabilities
-
-Follow the private reporting instructions in the repository `SECURITY.md` rather than opening a public issue with exploit details.
+Use the [private reporting instructions](../SECURITY.md).

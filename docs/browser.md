@@ -1,54 +1,23 @@
-# Browser applications
+# Browser
 
-SumiJS separates browser-safe rendering from environment-specific image decoding. Import only the entries needed by the page.
+Import the text entry and the font you want to use.
 
-## Small text bundle
-
-```ts
-import { renderText } from '@blcklab/sumijs/text'
+```js
 import { block } from '@blcklab/sumijs/fonts/block'
+import { renderText } from '@blcklab/sumijs/text'
 
-const result = renderText('CREATE', {
-  font: block,
-  style: {
-    gradient: ['#6366f1', '#ec4899', '#f59e0b'],
-  },
-})
+const art = renderText('Create', { font: block })
+const target = document.querySelector('#logo')
 
-document.querySelector('#logo')!.innerHTML = result.toHTML({
-  includePre: false,
-  ariaLabel: 'Create',
-})
+if (target) {
+  target.innerHTML = art.toHTML({ ariaLabel: 'Create' })
+}
 ```
 
-## Browser image decoder
+Use a monospaced font on the generated `<pre>` to keep the columns aligned. If your Content Security Policy blocks inline styles, pass `inlineStyles: false` and use an approved stylesheet.
 
-```ts
-import { renderImage } from '@blcklab/sumijs/image'
-import { createBrowserImageDecoder } from '@blcklab/sumijs/image/browser'
+## Decode an image
 
-const decoder = createBrowserImageDecoder()
-const result = await renderImage('/images/logo.png', {
-  decoder,
-  width: 70,
-  color: true,
-})
-```
+Use `createBrowserImageDecoder()` with `renderImage()`. The decoder uses `fetch` for URL strings and requires `createImageBitmap` and a 2D canvas. It also works in workers with `OffscreenCanvas` and `createImageBitmap`. Cross-origin images and fonts need CORS headers from the asset server.
 
-The decoder uses `fetch`, `createImageBitmap`, and Canvas APIs only when `decode()` is called. Importing the module does not read `window` or `document`, which keeps the entry safe to import during server-side rendering.
-
-## CORS
-
-Remote images and fonts must permit the browser origin. A CORS failure occurs before SumiJS receives usable image or font data. Serve assets from the same origin or configure the asset server appropriately.
-
-## Content Security Policy
-
-The HTML formatter can emit inline styles. Set `inlineStyles: false` when the site disallows inline style attributes, then style the generated classes through an approved stylesheet.
-
-## Worker environments
-
-The image adapter can use `OffscreenCanvas` when available. Text rendering and non-DOM formatters work in workers. Image decoding still requires `createImageBitmap` and a canvas implementation in the worker runtime.
-
-## Rendering frequency
-
-ASCII generation is synchronous for text and CPU-bound for images after decoding. Avoid rerendering unchanged content on every UI update. Cache the `RenderResult` or the final serialized output.
+You can import the decoder during server rendering and call it in the browser. See the [image guide](image-rendering.md#browser) for a working example.

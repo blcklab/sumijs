@@ -1,11 +1,11 @@
 # Frames and layout
 
-Frames add borders, spacing, and optional titles around a rendered grid before final width alignment is applied.
+Add a frame to give a banner or an image a border, a title, and some breathing room.
 
-## Built-in borders
+```js
+import { renderText } from '@blcklab/sumijs'
 
-```ts
-const result = renderText('SUMI', {
+const art = renderText('SumiJS', {
   frame: {
     style: 'rounded',
     padding: 1,
@@ -16,48 +16,8 @@ const result = renderText('SUMI', {
 })
 ```
 
-Built-in styles are `single`, `double`, `rounded`, and `heavy`.
+Pick `single`, `double`, `rounded`, or `heavy`. For a custom border, pass an object with `topLeft`, `top`, `topRight`, `right`, `bottomRight`, `bottom`, `bottomLeft`, and `left`. Each value is a single display column.
 
-## Custom borders
+`padding` adds space inside the border and `margin` adds space outside it. Both accept one non-negative integer or an object with per-side values. Titles go on the top edge and can align left, center, or right. Long titles are clipped to fit.
 
-```ts
-const result = renderText('SUMI', {
-  frame: {
-    style: {
-      topLeft: '+',
-      top: '-',
-      topRight: '+',
-      right: '|',
-      bottomRight: '+',
-      bottom: '-',
-      bottomLeft: '+',
-      left: '|',
-    },
-  },
-})
-```
-
-Every custom border field must contain one character.
-
-## Padding and margin
-
-Use one number for all sides or an object for independent sides.
-
-```ts
-frame: {
-  padding: { top: 1, right: 2, bottom: 1, left: 2 },
-  margin: 1,
-}
-```
-
-Spacing values must be non-negative integers.
-
-## Frame titles
-
-Frame titles are placed on the top border and can be aligned left, center, or right. Titles are clipped when the frame is too narrow.
-
-## Width calculation
-
-The frame is applied before `width`, `maxWidth`, and final alignment. When wrapping text, SumiJS subtracts frame borders, padding, and margins before deciding how much source text fits on each logical line.
-
-Choose a width large enough for the border and spacing. An impossible configuration produces `INVALID_DIMENSIONS`.
+When wrapping text, leave enough room for the border, padding, and margin. If the frame takes up all the available space, the renderer throws `INVALID_DIMENSIONS`.

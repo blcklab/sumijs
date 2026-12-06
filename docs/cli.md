@@ -1,102 +1,38 @@
-# Command-line interface
+# Command line
 
-The `sumijs` executable renders text or images and writes plain text, ANSI, HTML, SVG, or JSON.
-
-## Run without a global install
+Run SumiJS with `npx` on Node.js 20 or newer.
 
 ```bash
-npx @blcklab/sumijs "HELLO"
+npx @blcklab/sumijs "Hello" --font slant
+echo "Hello" | npx @blcklab/sumijs
+npx @blcklab/sumijs "Hello" --border rounded --padding 1
 ```
 
-Or install it in a project and use it through an npm script.
+After installing the package in a project, use `sumijs` in its npm scripts.
 
-## Text input
+## Save to a file
 
 ```bash
-sumijs "HELLO"
-sumijs --text "HELLO"
-echo "HELLO" | sumijs
+npx @blcklab/sumijs "Hello" --out public/hello.svg --mkdir
 ```
 
-Text options:
+`--out` picks a format from `.txt`, `.ansi`, `.html`, `.svg`, or `.json`. Use `--format plain|ansi|html|svg|json` to choose one explicitly. `--mkdir` creates missing parent directories, and `--force` lets you replace an existing file.
 
-```text
---font <block|slant|shadow|mini|three-d>
---layout <full|fitted|smushed>
---align <left|center|right>
---width <columns>
---max-width <columns>
---overflow <preserve|clip|wrap>
---line-spacing <count>
---letter-spacing <count>
-```
+## Render an image
 
-## Image input
+Install `sharp` in the project that runs the command.
 
 ```bash
-sumijs --image ./logo.png --width 60 --color
+npm install @blcklab/sumijs sharp
+npx @blcklab/sumijs --image ./logo.png --width 60 --color
 ```
 
-Install `sharp` in the project that runs the command:
+## Find more options
 
 ```bash
-npm install sharp
+npx @blcklab/sumijs --help
+npx @blcklab/sumijs --list-fonts
+npx @blcklab/sumijs --preview-font block
 ```
 
-Image options:
-
-```text
---quality <fast|balanced|detailed>
---charset <minimal|standard|detailed|blocks|binary>
---characters <ramp>
---width <columns>
---height <rows>
---sampling <average|nearest>
---invert
---grayscale
---color
---background <color>
---contrast <number>
---brightness <number>
---gamma <number>
---dither
---cell-ratio <number>
-```
-
-## Style and frame options
-
-```bash
-sumijs "SUMI" \
-  --font slant \
-  --gradient "#00c6ff,#7c3aed,#ec4899" \
-  --gradient-direction horizontal \
-  --border rounded \
-  --padding 1
-```
-
-## Output files
-
-```bash
-sumijs "SUMI" --format svg --out public/sumi.svg --mkdir
-```
-
-Supported formats are `plain`, `ansi`, `html`, `svg`, and `json`. When `--format` is omitted, `.txt`, `.ansi`, `.html`, `.svg`, and `.json` output extensions select the matching formatter.
-
-Existing files are protected. Add `--force` only when replacement is intentional.
-
-## Utilities
-
-```bash
-sumijs --list-fonts
-sumijs --preview-font block
-sumijs --version
-sumijs --help
-```
-
-## Exit codes
-
-- `0` — success.
-- `1` — invalid input, decoding failure, or rendering failure.
-- `2` — output file already exists.
-
-Use the exit code in CI and build scripts rather than parsing error text.
+Scripts can check the exit code. `0` means success, `1` means invalid input or a failed render, and `2` means the output file already exists.

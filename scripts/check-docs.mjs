@@ -22,7 +22,6 @@ const required = [
   'docs/package-entries.md',
   'docs/api-reference.md',
   'docs/troubleshooting.md',
-  'docs/production-checklist.md',
 ]
 
 for (const file of required) await access(file)
@@ -37,7 +36,13 @@ async function markdownFiles(directory) {
   return files
 }
 
-const files = ['README.md', ...(await markdownFiles('docs'))]
+const files = [
+  'README.md',
+  'CONTRIBUTING.md',
+  'SECURITY.md',
+  '.scriptoria/playground/dom/sumijs/README.md',
+  ...(await markdownFiles('docs')),
+]
 const unfinished = /\b(?:TODO|TBD|FIXME|lorem ipsum|coming soon)\b/iu
 const linkPattern = /(?<!!)\[[^\]]+\]\(([^)]+)\)/gu
 
@@ -60,4 +65,4 @@ for (const file of files) {
   }
 }
 
-process.stdout.write(`verified ${files.length} production documentation files and local links\n`)
+process.stdout.write(`verified ${files.length} documentation files and local links\n`)

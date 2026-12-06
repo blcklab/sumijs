@@ -2,91 +2,60 @@
 
 ## `renderText(input, options?)`
 
-Available from `@blcklab/sumijs` and `@blcklab/sumijs/text`.
-
 ```ts
 function renderText(input: string, options?: RenderTextOptions): RenderResult
 ```
 
-The root entry accepts built-in font names or a `SumiFont`. The specialized text entry accepts `block` or a `SumiFont`.
+Import from `@blcklab/sumijs` to choose a built-in font by name or pass a `SumiFont`. The `/text` entry accepts `'block'` or a font object.
 
-`RenderTextOptions`:
-
-| Option              | Type                        | Default           |
-| ------------------- | --------------------------- | ----------------- |
-| `font`              | built-in name or `SumiFont` | `block`           |
-| `layout`            | `full`, `fitted`, `smushed` | font preference   |
-| `align`             | `left`, `center`, `right`   | `left`            |
-| `width`             | non-negative integer        | rendered width    |
-| `maxWidth`          | non-negative integer        | none              |
-| `overflow`          | `preserve`, `clip`, `wrap`  | context-dependent |
-| `lineSpacing`       | non-negative integer        | `0`               |
-| `letterSpacing`     | non-negative integer        | `0`               |
-| `fallbackCharacter` | string                      | `?`               |
-| `trim`              | boolean                     | `true`            |
-| `style`             | `StyleOptions`              | none              |
-| `frame`             | `FrameOptions` or `false`   | none              |
-| `defaultFormat`     | output format               | `plain`           |
+| Option | What it does |
+| --- | --- |
+| `font` | Font name or object. Defaults to `block`. |
+| `layout` | `full`, `fitted`, or `smushed`. Uses the font's preference by default. |
+| `width`, `maxWidth` | Target width or maximum width in columns. |
+| `align` | `left` (default), `center`, or `right`. |
+| `overflow` | `preserve`, `clip`, or `wrap`. Defaults to `clip` with a width constraint and `preserve` otherwise. |
+| `letterSpacing`, `lineSpacing` | Extra columns between glyphs or rows between lines. Both default to `0`. |
+| `fallbackCharacter` | Glyph to try when a character is missing. Defaults to `'?'`. |
+| `trim` | Trim outer blank rows and trailing row whitespace. Defaults to `true`. |
+| `style`, `frame` | Options for [styling](styling.md) and [frames](frames-and-layout.md). |
+| `defaultFormat` | Format for `toString()`. Defaults to `plain`. |
 
 ## `renderImage(input, options?)`
-
-Available from `@blcklab/sumijs` and `@blcklab/sumijs/image`.
 
 ```ts
 function renderImage(input: ImageInput, options?: RenderImageOptions): Promise<RenderResult>
 ```
 
-Important options:
+Import from `@blcklab/sumijs` or `@blcklab/sumijs/image`. Pass RGBA pixels directly or give the renderer a `decoder` for encoded input.
 
-| Option                 | Type                           | Default                    |
-| ---------------------- | ------------------------------ | -------------------------- |
-| `quality`              | `fast`, `balanced`, `detailed` | `balanced`                 |
-| `decoder`              | `ImageDecoder`                 | required for encoded input |
-| `width`                | positive number                | up to 80/source width      |
-| `height`               | positive number                | derived                    |
-| `preserveAspectRatio`  | boolean                        | `true`                     |
-| `cellRatio`            | positive number                | `0.5`                      |
-| `charset`              | built-in character-set name    | `standard`                 |
-| `characters`           | string                         | selected character set     |
-| `sampling`             | `average` or `nearest`         | `average`                  |
-| `invert`               | boolean                        | `false`                    |
-| `grayscale`            | boolean                        | `false`                    |
-| `color`                | boolean                        | `false`                    |
-| `background`           | color                          | black                      |
-| `transparentCharacter` | string                         | space                      |
-| `alphaThreshold`       | number from 0 to 255           | `0`                        |
-| `contrast`             | non-negative number            | `1`                        |
-| `brightness`           | number from -1 to 1            | `0`                        |
-| `gamma`                | positive number                | `1`                        |
-| `threshold`            | number from 0 to 1             | none                       |
-| `dither`               | boolean                        | `false`                    |
-| `luminance`            | custom function                | relative luminance         |
-| `style`                | `StyleOptions`                 | none                       |
-| `frame`                | `FrameOptions` or `false`      | none                       |
-| `align`                | text alignment                 | `left`                     |
-| `outputWidth`          | number                         | rendered width             |
-| `limits`               | `ImageSafetyLimits`            | safe defaults              |
+| Option | What it does |
+| --- | --- |
+| `quality` | `fast`, `balanced` (default), or `detailed`. Explicit options override preset values. |
+| `decoder` | An `ImageDecoder` for the input type. |
+| `width`, `height` | Output dimensions. With neither set, width starts at the smaller of 80 and the source width. |
+| `preserveAspectRatio` | Derive a missing dimension from the source ratio. Defaults to `true`. |
+| `cellRatio` | Character cell width relative to height. Defaults to `0.5`. |
+| `charset`, `characters` | A built-in character set or a custom ramp. The balanced preset uses `standard`. |
+| `sampling` | `average` for area sampling or `nearest` for the closest pixel. The balanced preset uses `average`. |
+| `invert`, `grayscale`, `color` | Invert tone, force grayscale, or emit cell colors. All default to `false`. |
+| `background` | Background used when compositing transparent pixels. Defaults to black. |
+| `transparentCharacter`, `alphaThreshold` | Glyph for pixels at or below the alpha cutoff. Defaults to a space and `0`. The cutoff ranges from `0` to `255`. |
+| `contrast`, `brightness`, `gamma` | Adjust tone. Contrast is non-negative and defaults to `1` in the balanced preset. Brightness ranges from `-1` to `1` and defaults to `0`. Gamma is positive and defaults to `1`. |
+| `threshold`, `dither` | Optional luminance cutoff from `0` to `1` and dithering. The balanced preset has dithering off. |
+| `luminance` | Custom function called with the red, green, blue, and alpha channels. Defaults to relative luminance. |
+| `style`, `frame` | Options for [styling](styling.md) and [frames](frames-and-layout.md). |
+| `align`, `outputWidth` | Align the finished art within an output width. Alignment defaults to `left`. |
+| `defaultFormat` | Format for `toString()`. Defaults to `plain`. |
+| `limits` | Override the [image safety limits](security.md#file-and-output-limits). |
 
-## Image decoders
+Use `createBrowserImageDecoder(options?)` from `@blcklab/sumijs/image/browser`. It accepts `fetch` and `requestInit` overrides. For Node.js, use `createNodeImageDecoder()` from `@blcklab/sumijs/image/node`.
 
-```ts
-createBrowserImageDecoder(options?): ImageDecoder
-createNodeImageDecoder(): ImageDecoder
-```
+## Fonts
 
-Browser options support a custom `fetch` implementation and `requestInit`. Browser CORS policy still applies to remote requests.
+Import `parseFont(source, name?)`, `loadFontFromURL(url, options?)`, `listFonts()`, or `getBuiltInFont(name)` from `@blcklab/sumijs/fonts`. Use `loadFontFromFile(path, name?)` from `@blcklab/sumijs/fonts/node` for a local file. See [built-in fonts](fonts.md) and [loading FIGlet fonts](custom-fonts.md) for examples.
 
-## Font APIs
-
-```ts
-parseFont(source: string, name?: string): SumiFont
-loadFontFromURL(url: string | URL, options?): Promise<SumiFont>
-loadFontFromFile(path: string, name?: string): Promise<SumiFont>
-listFonts(): BuiltInFontName[]
-getBuiltInFont(name: BuiltInFontName): SumiFont
-```
-
-Built-in exports are `block`, `slant`, `shadow`, `mini`, and `threeD`.
+A `SumiFont` has a name, a height, and a glyph map. Each glyph has the same number of rows as the font height. Optional fields hold baseline, hardblank, layout, smush rules, and print direction.
 
 ## `RenderResult`
 
@@ -104,48 +73,10 @@ interface RenderResult {
 }
 ```
 
+Width is measured in [display columns](compatibility.md#display-width). See [output formats](output-formats.md) for formatter options.
+
 ## Standalone formatters
 
-Available from `@blcklab/sumijs/formatters`:
+Import `formatPlain`, `formatANSI`, `formatHTML`, `formatSVG`, and `formatJSON` from `@blcklab/sumijs/formatters` to format an `AsciiGrid` directly. Pass the grid as the first argument. All except `formatJSON` accept the same formatter options as the matching result method.
 
-```ts
-formatPlain(grid, options?)
-formatANSI(grid, options?)
-formatHTML(grid, options?)
-formatSVG(grid, options?)
-formatJSON(grid)
-```
-
-Use these when an application already owns an `AsciiGrid`. `AsciiGrid.width` is measured in terminal display columns, so it can differ from `row.length` when a row contains wide Unicode graphemes.
-
-## `StyleOptions`
-
-```ts
-interface StyleOptions {
-  readonly color?: ColorInput
-  readonly backgroundColor?: ColorInput
-  readonly gradient?: readonly [ColorInput, ColorInput, ...ColorInput[]]
-  readonly gradientDirection?: 'horizontal' | 'vertical' | 'diagonal'
-  readonly gradientWhitespace?: boolean
-  readonly bold?: boolean
-  readonly dim?: boolean
-  readonly italic?: boolean
-  readonly underline?: boolean
-}
-```
-
-## `FrameOptions`
-
-```ts
-interface FrameOptions {
-  readonly style?: 'single' | 'double' | 'rounded' | 'heavy' | CustomBorderCharacters
-  readonly padding?: number | BoxSpacing
-  readonly margin?: number | BoxSpacing
-  readonly title?: string
-  readonly titleAlign?: 'left' | 'center' | 'right'
-}
-```
-
-## Public types
-
-All public types can be imported from `@blcklab/sumijs/types` with `import type`. The root and specialized entries also re-export types relevant to their APIs.
+Use `import type` with `@blcklab/sumijs/types` for public types.

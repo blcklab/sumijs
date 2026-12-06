@@ -1,86 +1,40 @@
 # Output formats
 
-A render operation returns a `RenderResult`. All formatter methods read the same immutable grid, so one render can be reused across terminal, browser, asset-generation, and storage workflows.
+Use any of these methods on a `RenderResult`. Each reads the same rendered grid.
 
-## Plain text
+| Method          | Returns                                                             |
+| --------------- | ------------------------------------------------------------------- |
+| `toPlainText()` | Plain text for logs or files                                        |
+| `toANSI()`      | Text with terminal colors and styles                                |
+| `toHTML()`      | HTML wrapped in a `<pre>` by default                                |
+| `toSVG()`       | A standalone SVG string                                             |
+| `toJSON()`      | A versioned grid object with dimensions, rows, styles, and metadata |
 
-```ts
-const text = result.toPlainText({
-  preserveTrailingWhitespace: false,
-  finalNewline: true,
-  lineEnding: '\n',
+## Terminal output
+
+```js
+console.log(art.toANSI({ colorLevel: 3 }))
+```
+
+Color levels are `0` for plain output, `1` for basic colors, `2` for 256 colors, and `3` for truecolor. Both plain text and ANSI support `lineEnding`, `finalNewline`, and `preserveTrailingWhitespace`.
+
+## HTML and SVG
+
+```js
+const html = art.toHTML({ className: 'brand-art', ariaLabel: 'SumiJS' })
+const svg = art.toSVG({
+  fontFamily: 'ui-monospace, monospace',
+  title: 'SumiJS',
 })
 ```
 
-Plain text never emits ANSI escape sequences.
+Use `includePre: false` when you already have a `<pre>`. Use `inlineStyles: false` to emit CSS classes for styled cells when your Content Security Policy blocks inline styles. For labels and text equivalents, see [accessibility](accessibility.md).
 
-## ANSI
+## JSON and string output
 
-```ts
-const terminal = result.toANSI({
-  colorLevel: 3,
-  finalNewline: true,
-})
+```js
+const json = JSON.stringify(art.toJSON())
+const svg = art.toString({ format: 'svg', svg: { title: 'SumiJS' } })
 ```
 
-Color levels:
-
-- `0` disables color.
-- `1` uses basic ANSI colors.
-- `2` uses the 256-color palette.
-- `3` uses truecolor RGB.
-
-Adjacent cells with the same style are grouped to reduce redundant escape sequences.
-
-## HTML
-
-```ts
-const html = result.toHTML({
-  className: 'brand-art',
-  ariaLabel: 'Brand logo',
-  includePre: true,
-  includeContainer: false,
-  inlineStyles: true,
-})
-```
-
-The default output is a `<pre class="sumi-art">` element. Set `includePre: false` when inserting the generated inner content into an existing `<pre>`.
-
-`accessibleText` can add a visually hidden text equivalent. `containerClassName` applies to the optional outer container.
-
-## SVG
-
-```ts
-const svg = result.toSVG({
-  fontFamily: 'ui-monospace, SFMono-Regular, monospace',
-  fontSize: 16,
-  lineHeight: 1.2,
-  letterSpacing: 0,
-  background: 'transparent',
-  title: 'SumiJS logo',
-  description: 'The word SumiJS rendered as ASCII art',
-})
-```
-
-SVG output is standalone. Use a monospaced font available in the final environment to preserve alignment.
-
-## JSON
-
-```ts
-const data = result.toJSON()
-```
-
-The serializable structure includes version `1`, width, height, rows, style metadata, and stable source metadata. Runtime-only values are excluded.
-
-## `toString()`
-
-```ts
-const result = renderText('SUMI', { defaultFormat: 'ansi' })
-console.log(result.toString())
-```
-
-Pass a `format` option to override the result default for one call.
-
-```ts
-result.toString({ format: 'svg', svg: { title: 'SUMI' } })
-```
+`toString()` uses the render's `defaultFormat` when no format is supplied. The default is `plain`.

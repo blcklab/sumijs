@@ -1,159 +1,65 @@
 # Image rendering
 
-`renderImage()` samples a decoded image into an ASCII grid. Encoded inputs require an adapter because browser and Node environments decode images differently.
+Use `renderImage()` to turn pixels into characters. Pick the decoder for your environment when you start with an image file or URL.
 
-## Render decoded pixel data
+## Browser
 
-No optional dependency is required when the input is already RGBA pixel data.
+```js
+import { renderImage } from '@blcklab/sumijs/image'
+import { createBrowserImageDecoder } from '@blcklab/sumijs/image/browser'
 
-```ts
+const art = await renderImage('/logo.png', {
+  decoder: createBrowserImageDecoder(),
+  width: 72,
+  color: true,
+})
+```
+
+The browser decoder accepts a URL string, a Blob, or bytes. See the [browser guide](browser.md) for Canvas and CORS requirements.
+
+## Node.js
+
+Install `sharp` to decode image files in Node.js.
+
+```bash
+npm install sharp
+```
+
+```js
+import { renderImage } from '@blcklab/sumijs/image'
+import { createNodeImageDecoder } from '@blcklab/sumijs/image/node'
+
+const art = await renderImage('./logo.png', {
+  decoder: createNodeImageDecoder(),
+  width: 72,
+})
+
+console.log(art.toPlainText())
+```
+
+## Pixels you already have
+
+Pass RGBA data directly, including `ImageData` from a canvas.
+
+```js
 import { renderImage } from '@blcklab/sumijs/image'
 
-const result = await renderImage(
+const art = await renderImage(
   {
     width: 2,
     height: 1,
     data: new Uint8ClampedArray([0, 0, 0, 255, 255, 255, 255, 255]),
   },
-  {
-    width: 2,
-    height: 1,
-    characters: ' .#',
-  },
+  { width: 2, height: 1, characters: ' .#' },
 )
 ```
 
-## Encoded images
+## Adjust the result
 
-Use the browser adapter for browser URLs, blobs, and byte data:
+- Set `width` or `height` to fit the display. With aspect ratio enabled, SumiJS calculates the missing dimension and uses `cellRatio` (default `0.5`) to account for tall character cells. With neither dimension set, width starts at the smaller of 80 columns and the source width.
+- Start with `quality: 'balanced'`. Try `fast` for previews or `detailed` for more texture. Explicit options override the preset.
+- Choose `charset: 'minimal'`, `'standard'`, `'detailed'`, `'blocks'`, or `'binary'`. For a custom `characters` ramp, list glyphs from light to dense and use one-column glyphs.
+- Use `sampling: 'nearest'` for hard pixel edges. The default `average` samples the area under each output cell.
+- Set `color: true` for sampled foreground colors. Pixels at or below `alphaThreshold` use `transparentCharacter`.
 
-```ts
-import { renderImage } from '@blcklab/sumijs/image'
-import { createBrowserImageDecoder } from '@blcklab/sumijs/image/browser'
-
-const result = await renderImage('/logo.png', {
-  decoder: createBrowserImageDecoder(),
-  width: 72,
-})
-```
-
-Use the Node adapter for file paths, URLs, buffers, and byte data:
-
-```ts
-import { renderImage } from '@blcklab/sumijs/image'
-import { createNodeImageDecoder } from '@blcklab/sumijs/image/node'
-
-const result = await renderImage('./logo.png', {
-  decoder: createNodeImageDecoder(),
-  width: 72,
-})
-```
-
-The Node adapter dynamically imports the optional `sharp` dependency only when decoding begins.
-
-## Quality presets
-
-Quality presets are small option bundles; they do not add a second sampler or a runtime dependency. Explicit options always override the preset.
-
-```ts
-await renderImage(input, {
-  quality: 'fast', // nearest sampling + minimal ramp
-})
-
-await renderImage(input, {
-  quality: 'balanced', // current default behavior
-})
-
-await renderImage(input, {
-  quality: 'detailed', // detailed ramp + light dithering
-})
-```
-
-Use `balanced` for the existing default output, `fast` for previews, and `detailed` when character detail matters more than generation speed.
-
-## Dimensions and aspect ratio
-
-When neither dimension is specified, output width defaults to the smaller of 80 columns or the source width. With `preserveAspectRatio: true`, SumiJS calculates the missing dimension.
-
-```ts
-await renderImage(input, {
-  width: 80,
-  preserveAspectRatio: true,
-  cellRatio: 0.5,
-})
-```
-
-`cellRatio` compensates for terminal characters being taller than they are wide. Adjust it for the font and destination where the art is displayed.
-
-## Character ramps
-
-Built-in ramps:
-
-- `minimal`
-- `standard`
-- `detailed`
-- `blocks`
-- `binary`
-
-```ts
-await renderImage(input, {
-  charset: 'detailed',
-})
-```
-
-Use a custom ramp with `characters`. Characters should be ordered from visually light to visually dense. Every ramp grapheme must occupy one terminal column so the requested output dimensions remain exact.
-
-```ts
-await renderImage(input, {
-  characters: ' .:-=+*#%@',
-})
-```
-
-## Sampling
-
-- `average` samples the source area represented by each output cell and is the default.
-- `nearest` selects the closest source pixel and preserves hard pixel edges.
-
-## Tone controls
-
-```ts
-await renderImage(input, {
-  invert: false,
-  grayscale: false,
-  contrast: 1.1,
-  brightness: 0,
-  gamma: 1,
-  threshold: 0.5,
-  dither: true,
-})
-```
-
-`brightness` accepts values from `-1` to `1`. `threshold` accepts values from `0` to `1`. Contrast must be non-negative, and gamma must be greater than zero.
-
-## Color and transparency
-
-```ts
-await renderImage(input, {
-  color: true,
-  background: '#0b1020',
-  alphaThreshold: 8,
-  transparentCharacter: ' ',
-})
-```
-
-When color is enabled, sampled source colors become cell foreground colors. Pixels at or below `alphaThreshold` use `transparentCharacter`.
-
-## Safety limits
-
-Defaults are applied before output-grid allocation:
-
-```ts
-limits: {
-  maxSourcePixels: 40_000_000,
-  maxOutputWidth: 2_000,
-  maxOutputHeight: 2_000,
-  maxOutputCells: 1_000_000,
-}
-```
-
-Keep these limits for untrusted input. Lower them for APIs with stricter memory budgets. See [Security](security.md) and [Performance](performance.md).
+The [API reference](api-reference.md#renderimageinput-options) lists tone controls, color settings, and dimensions. See [security](security.md#file-and-output-limits) for limits to use with uploads.

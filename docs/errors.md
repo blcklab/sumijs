@@ -1,34 +1,32 @@
 # Errors
 
-Operational failures use `SumiError`.
+Use `SumiError.code` when handling a failure in code. The message is for the reader, and `details` or `cause` can give you more context.
 
-```ts
-import { SumiError } from '@blcklab/sumijs'
+```js
+import { renderText, SumiError } from '@blcklab/sumijs'
 
 try {
-  renderText('SUMI', options)
+  renderText(input, options)
 } catch (error) {
   if (error instanceof SumiError) {
-    console.error(error.code, error.message, error.details)
+    console.error(error.code, error.message)
+  } else {
+    throw error
   }
 }
 ```
 
-## Error codes
+| Code | Meaning |
+| --- | --- |
+| `INVALID_OPTIONS` | An option or combination of options is invalid. |
+| `INVALID_DIMENSIONS` | A requested dimension is invalid or too small for the layout. |
+| `UNKNOWN_FONT` | The requested built-in font is unavailable. |
+| `MALFORMED_FONT` | The FIGlet data is invalid, incomplete, or the font request returned an HTTP error. |
+| `UNSUPPORTED_INPUT` | The renderer or decoder cannot read the input type. |
+| `IMAGE_DECODER_REQUIRED` | Encoded input needs a decoder, or the Node decoder needs Sharp. |
+| `IMAGE_DECODE_FAILED` | The decoder could not read the image. |
+| `OUTPUT_TOO_LARGE` | The image or grid exceeds the configured size limits. |
+| `UNSUPPORTED_FORMAT` | The requested output format is unavailable. |
+| `FILE_ALREADY_EXISTS` | The CLI found an existing output file. |
 
-| Code                     | Meaning                                                         |
-| ------------------------ | --------------------------------------------------------------- |
-| `INVALID_OPTIONS`        | An option value or combination is invalid                       |
-| `INVALID_DIMENSIONS`     | A requested dimension is invalid or impossible                  |
-| `UNKNOWN_FONT`           | A built-in font name is unsupported                             |
-| `MALFORMED_FONT`         | FIGlet font data is invalid or incomplete                       |
-| `UNSUPPORTED_INPUT`      | The input type is not supported by the selected path            |
-| `IMAGE_DECODER_REQUIRED` | Encoded input was provided without a decoder or Sharp is absent |
-| `IMAGE_DECODE_FAILED`    | The selected decoder could not decode the image                 |
-| `OUTPUT_TOO_LARGE`       | Source or output dimensions exceed safety limits                |
-| `UNSUPPORTED_FORMAT`     | A requested serialization format is unsupported                 |
-| `FILE_ALREADY_EXISTS`    | The CLI protected an existing output file                       |
-
-`details` contains structured context for selected failures. The original cause is preserved through the standard `Error.cause` field when available.
-
-Do not depend on complete error-message text. Use `code` for program behavior and log the message for human diagnosis.
+See [troubleshooting](troubleshooting.md) for common fixes.
