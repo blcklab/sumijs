@@ -53,3 +53,7 @@ The CLI requires Node.js 20 or newer. For images, see the [image guide](docs/ima
 ## License
 
 [MIT](LICENSE)
+
+### Font-independent pixel SVG
+
+For mobile-safe `mini` or `block` artwork, use `result.toSVG({ mode: 'blocks' })`. This opt-in mode draws full and half blocks as SVG geometry, not text. See [output formats](docs/output-formats.md) for details and supported characters.

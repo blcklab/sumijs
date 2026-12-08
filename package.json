@@ -1,6 +1,6 @@
 {
   "name": "@blcklab/sumijs",
-  "version": "0.1.20",
+  "version": "0.1.21",
   "description": "A lightweight, ASCII art toolkit for text, images, terminals, HTML, and SVG.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -225,14 +225,15 @@
     "check": "npm run check:source && npm run check:dist",
     "prepublishOnly": "npm run check",
     "check:source": "prettier --check . && eslint . && tsc --noEmit",
-    "check:dist": "node scripts/build.mjs && node scripts/check-font-fixtures.mjs && node scripts/generate-font-gallery.mjs --check && node scripts/check-reliability.mjs && vitest run && node scripts/check-package.mjs && node scripts/check-exports.mjs && node scripts/check-side-effects.mjs && node scripts/check-bundle-size.mjs",
+    "check:dist": "node scripts/build.mjs && node scripts/check-font-fixtures.mjs && node scripts/generate-font-gallery.mjs --check && node scripts/check-reliability.mjs && node --test scripts/check-svg-blocks.mjs && vitest run && node scripts/check-package.mjs && node scripts/check-exports.mjs && node scripts/check-side-effects.mjs && node scripts/check-bundle-size.mjs",
     "check:consumers": "node scripts/verify-package.mjs --runtime-only",
     "docs:fonts:update": "npm run build && node scripts/generate-font-gallery.mjs",
     "check:font-gallery": "node scripts/generate-font-gallery.mjs --check",
     "check:browsers": "node scripts/check-browser-webdriver.mjs",
     "profile:image": "npm run build && node scripts/profile-image-presets.mjs",
     "check:release-state": "node scripts/check-release-state.mjs",
-    "check:tree-shaking:static": "node scripts/check-side-effects.mjs --static-only"
+    "check:tree-shaking:static": "node scripts/check-side-effects.mjs --static-only",
+    "check:svg-blocks": "node --test scripts/check-svg-blocks.mjs"
   },
   "peerDependencies": {
     "sharp": ">=0.33"

@@ -4,6 +4,11 @@ All notable changes to SumiJS are documented here.
 
 ## Unreleased
 
+## 0.1.21
+
+- Added opt-in font-independent SVG block rendering for the `mini` and `block` fonts.
+- Kept the default text-based SVG, HTML, ANSI and plain-text output unchanged.
+
 ## 0.1.16 - 2026-07-25
 
 ### Added

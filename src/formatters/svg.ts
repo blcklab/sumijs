@@ -31,7 +31,50 @@ function attrs(cell: AsciiCell): string {
   return values.join(' ')
 }
 
+// Use integer half-row coordinates. A single scale transform establishes the
+// cell dimensions without rounding adjacent block edges independently.
+function blockRows(grid: AsciiGrid): string {
+  const backgrounds: string[] = []
+  const foregrounds: string[] = []
+  for (const [y, row] of grid.rows.entries()) {
+    let x = 0
+    for (const cell of row) {
+      const glyph = cell.character
+      if (glyph !== ' ' && glyph !== '█' && glyph !== '▀' && glyph !== '▄') {
+        throw new SumiError(
+          'INVALID_OPTIONS',
+          'SVG blocks mode supports only spaces, full blocks and vertical half blocks.',
+        )
+      }
+      if (cellDisplayWidth(cell) !== 1 || cell.bold || cell.italic || cell.underline) {
+        throw new SumiError(
+          'INVALID_OPTIONS',
+          'SVG blocks mode requires single-column cells without bold, italic or underline.',
+        )
+      }
+      const top = y * 2
+      if (cell.background !== undefined) {
+        backgrounds.push(
+          `<rect x="${x}" y="${top}" width="1" height="2" fill="${colorToHex(cell.background)}"/>`,
+        )
+      }
+      if (glyph !== ' ') {
+        const fill = cell.foreground === undefined ? '#000000' : colorToHex(cell.foreground)
+        const opacity = cell.dim === true ? ' opacity="0.7"' : ''
+        foregrounds.push(
+          `<rect x="${x}" y="${top + (glyph === '▄' ? 1 : 0)}" width="1" height="${glyph === '█' ? 2 : 1}" fill="${fill}"${opacity}/>`,
+        )
+      }
+      x += 1
+    }
+  }
+  return backgrounds.join('') + foregrounds.join('')
+}
+
 export function formatSVG(grid: AsciiGrid, options: SVGFormatOptions = {}): string {
+  const mode = options.mode ?? 'text'
+  if (mode !== 'text' && mode !== 'blocks')
+    throw new SumiError('INVALID_OPTIONS', 'Unsupported SVG rendering mode.')
   const fontSize = options.fontSize ?? 16
   const lineHeight = options.lineHeight ?? 1.2
   const letterSpacing = options.letterSpacing ?? 0
@@ -52,6 +95,14 @@ export function formatSVG(grid: AsciiGrid, options: SVGFormatOptions = {}): stri
     options.background === undefined || options.background === 'transparent'
       ? ''
       : `<rect width="100%" height="100%" fill="${escapeAttribute(colorToHex(options.background))}"/>`
+  if (mode === 'blocks') {
+    validateNumber(characterWidth, 'characterWidth')
+    validateNumber(rowHeight, 'rowHeight')
+    validateNumber(width, 'width')
+    validateNumber(height, 'height')
+    const rows = blockRows(grid)
+    return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttribute(label)}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${title}${description}${background}<g shape-rendering="crispEdges" transform="scale(${characterWidth} ${rowHeight / 2})">${rows}</g></svg>`
+  }
   const rows = grid.rows
     .map((row, y) => {
       const groups: string[] = []

@@ -223,6 +223,8 @@ export interface HTMLFormatOptions {
 }
 
 export interface SVGFormatOptions {
+  /** Font-independent geometry for space, full-block and half-block cells. */
+  readonly mode?: 'text' | 'blocks'
   readonly fontFamily?: string
   readonly fontSize?: number
   readonly lineHeight?: number
